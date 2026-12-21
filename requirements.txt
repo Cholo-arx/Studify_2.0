@@ -4,7 +4,12 @@ flask
 
 flask-cors
 
+pydantic>=2.0
+
+gunicorn
+
 pytest
+
 
 
 
