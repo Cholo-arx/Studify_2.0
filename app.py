@@ -12,7 +12,7 @@ Production (Render / Gunicorn):
     gunicorn app:app
 
 Serves API on http://localhost:3000/api
-Also serves studify.html from the project root directory.
+Also serves studify.html from the project root directory when present.
 """
 
 from datetime import datetime, timezone
@@ -31,6 +31,11 @@ from backend.multiplayer_chat_routes_blueprint import social_bp
 from backend.state_profile_routes_blueprint import state_bp
 from backend.study_group_routes_blueprint import study_bp
 from backend.tasks_routes_blueprint import activity_bp, tasks_bp
+
+
+def _frontend_exists() -> bool:
+    """Return True when the local studify.html file is present next to app.py."""
+    return os.path.isfile(os.path.join(BASE_DIR, FRONTEND_FILE))
 
 
 def configure_cors(flask_app: Flask) -> None:
@@ -84,7 +89,11 @@ def configure_security(flask_app: Flask) -> None:
     def not_found(_err):
         if request.path.startswith("/api/"):
             return jsonify({"error": "Endpoint not found."}), 404
-        return send_from_directory(BASE_DIR, FRONTEND_FILE), 200
+        if request.path == "/favicon.ico":
+            return "", 204
+        if _frontend_exists():
+            return send_from_directory(BASE_DIR, FRONTEND_FILE), 200
+        return jsonify({"error": "Not found."}), 404
 
     @flask_app.errorhandler(413)
     def payload_too_large(_err):
@@ -121,8 +130,16 @@ def create_app() -> Flask:
 
     @flask_app.get("/")
     def serve_index():
-        """Serve the Studify frontend."""
-        return send_from_directory(BASE_DIR, FRONTEND_FILE)
+        """Serve the Studify frontend if present, otherwise return API status."""
+        if _frontend_exists():
+            return send_from_directory(BASE_DIR, FRONTEND_FILE)
+        return jsonify(
+            {
+                "status": "ok",
+                "service": "studify-backend-python",
+                "message": "Studify API is running. Use /api/health to check health.",
+            }
+        )
 
     @flask_app.get("/api/health")
     def health():
