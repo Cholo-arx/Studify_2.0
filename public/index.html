@@ -672,7 +672,7 @@ let state=loadState();
 // ---- Python Backend API Integration (with automatic localStorage fallback) ----
 const API_BASE=(location.protocol==='http:'||location.protocol==='https:')&&location.port==='3000'
   ?`${location.origin}/api`
-  :'https://studify-backend.onrender.com/api';
+  :'http://localhost:3000/api';
 const TOKEN_KEY='studify_token_v1';
 let authToken=null;
 try{authToken=localStorage.getItem(TOKEN_KEY);}catch(e){}
@@ -743,98 +743,139 @@ $('#enter').onclick=async()=>{
     const res=await fetch(`${API_BASE}/auth/${isSignup?'signup':'login'}`,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(isSignup?{
-        name:$('#n').value.trim(),
-        email,
-        password,
-        program:$('#pr').value.trim()||'BSCpE',
-        year:$('#yr').value
-      }:{email,password})
+      body:JSON.stringify(
+        isSignup
+          ?{name:$('#n').value.trim(),email,password,program:$('#pr').value.trim(),year:$('#yr').value}
+          :{email,password}
+      )
     });
-    const data=await res.json();
-    if(!res.ok){
-      toast(data.error||'Authentication failed');
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok) throw new Error(data.error||'Authentication failed.');
+    authToken=data.token||null;
+    try{if(authToken)localStorage.setItem(TOKEN_KEY,authToken);}catch(e){}
+    if(data.state) state={...getDefaultState(),...data.state};
+    state.loggedIn=true;
+    state.remembered=isSignup?true:$('#rem').checked;
+    saveState();
+    A.classList.add('off');
+    $('#app').classList.add('on');
+    route();
+    toast(isSignup?'Account created!':'Welcome back!');
+  }catch(err){
+    // Fallback to offline/local mode when the backend server is unreachable
+    if(err&&err.name!=='TypeError'&&err.message&&err.message!=='Failed to fetch'){
+      $('#err').textContent=err.message;
+      $('#err').style.display='block';
       enterBtn.disabled=false;
       return;
     }
-    authToken=data.token;
-    try{localStorage.setItem(TOKEN_KEY,authToken);}catch(e){}
-    if(data.state&&typeof data.state==='object'){
-      state={...getDefaultState(),...data.state};
-      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
-      // Re-sync live array/object references and re-render all views for the new account
-      C.splice(0,C.length,...(state.courses||[]));
-      state.courses=C;
-      BG.splice(0,BG.length,...(state.bag||[]));
-      state.bag=BG;
-      Object.keys(D).forEach(k=>delete D[k]);
-      Object.assign(D,state.tasks||{});
-      state.tasks=D;
-      MT.splice(0,MT.length,...(state.materials||[]));
-      state.materials=MT;
-      DK.quiz.splice(0,DK.quiz.length,...((state.decks&&state.decks.quiz)||[]));
-      DK.deck.splice(0,DK.deck.length,...((state.decks&&state.decks.deck)||[]));
-      state.decks=DK;
-      CH.splice(0,CH.length,...(state.chats||[]));
-      state.chats=CH;
-      Object.assign(profileState,state.profile||{});
-      state.profile=profileState;
-      if(!Array.isArray(state.activityLogs))state.activityLogs=[];
-      crs('all');bag('all');cal();tk();chl();renderHeatmap();syncProfileUI();syncOptionsUI();
-    }
-  }catch(_offline){
-    // Backend unreachable: fall back to offline/localStorage demo mode
-    if(isSignup&&$('#n').value.trim()){
-      profileState.name=$('#n').value.trim();
-      if($('#e2').value.trim())profileState.email=$('#e2').value.trim();
-      if($('#pr').value.trim())profileState.program=$('#pr').value.trim();
-      profileState.year=$('#yr').value;
-      syncProfileUI();
-    }
+    if(isSignup&&$('#n').value.trim()) state.profile.name=$('#n').value.trim();
+    if(email) state.profile.email=email;
+    state.loggedIn=true;
+    state.remembered=isSignup?true:$('#rem').checked;
+    saveState();
+    A.classList.add('off');
+    $('#app').classList.add('on');
+    route();
+    toast(isSignup?'Signed up locally (offline mode)':'Logged in locally (offline mode)');
   }finally{
     enterBtn.disabled=false;
   }
-
-  state.remembered=!!$('#rem').checked;
-  state.loggedIn=state.remembered;
-  saveState();
-  A.classList.add('off');$('#app').classList.add('on');location.hash='home';route();
-  toast(isSignup?'Account created! Welcome to Studify.':'Welcome back!');
-};
-$('#out').onclick=async()=>{
-  if(authToken){
-    try{
-      await fetch(`${API_BASE}/auth/logout`,{
-        method:'POST',
-        headers:{'Authorization':`Bearer ${authToken}`}
-      });
-    }catch(_e){}
-    authToken=null;
-    try{localStorage.removeItem(TOKEN_KEY);}catch(e){}
-  }
-  state.loggedIn=false;
-  state.remembered=false;
-  saveState();
-  $('#app').classList.remove('on');A.classList.remove('off');am('login');toast('Logged out');
 };
 
-// Forgot password modal
-$('#fpw').onclick=()=>{
-  modal(`<h2 style="font-size:20px;margin:0 0 6px">Reset password</h2>
-  <p class="sub">Enter your school email and we’ll send you a reset link.</p>
-  <label for="fp-email">School email</label>
-  <input id="fp-email" type="email" placeholder="you@school.edu" value="${esc($('#e1').value)}">
-  <small id="fp-err" style="color:var(--bad);display:block;margin-top:6px"></small>
+// Upload material button handler (wired to /api/materials backend with R2 + local fallback)
+$('#bag-upload').onclick=()=>{
+  modal(`<h2 style="font-size:20px;margin:0 0 6px">Upload material</h2>
+  <p class="sub">Add a PDF, PPTX, TXT, MD, or image file to your Bag.</p>
+  <label class="box" style="display:block;border-style:dashed;text-align:center;cursor:pointer;margin:12px 0;padding:22px 16px">
+    <span style="font-weight:700">⬆ Choose a file</span><br>
+    <small id="bu-name">No file selected</small>
+    <input type="file" id="bu-file" accept=".pdf,.pptx,.ppt,.txt,.md,.png,.jpg,.jpeg" hidden>
+  </label>
+  <label for="bu-course">Course</label>
+  <select id="bu-course">${C.length?C.map(c=>`<option value="${esc(c[0])}">${esc(c[0])}</option>`).join(''):'<option value="General">General</option>'}</select>
+  <label for="bu-kind">Auto-generate</label>
+  <select id="bu-kind">
+    <option value="deck">Flashcards</option>
+    <option value="quiz">Quiz</option>
+  </select>
+  <small id="bu-status" style="display:block;margin-top:8px;color:var(--mut)"></small>
   <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
-    <button class="btn" id="fp-c">Cancel</button>
-    <button class="btn p" id="fp-s">Send reset link</button>
-  </div>`);
-  $('#fp-c').onclick=closeM;
-  $('#fp-s').onclick=()=>{
-    const em=$('#fp-email').value.trim();
-    if(!em||!em.includes('@')){$('#fp-err').textContent='Please enter a valid email address.';return}
-    closeM();
-    toast('Password reset link sent to '+em);
+    <button class="btn" id="bu-c">Cancel</button>
+    <button class="btn p" id="bu-ok">Upload</button>
+  </div>`,'460px');
+  let selectedFile=null;
+  $('#bu-file').onchange=ev=>{selectedFile=ev.target.files[0];if(selectedFile)$('#bu-name').textContent=selectedFile.name};
+  $('#bu-c').onclick=closeM;
+  $('#bu-ok').onclick=async()=>{
+    if(!selectedFile){toast('Choose a file first');return}
+    const courseName=$('#bu-course').value;
+    const targetKind=$('#bu-kind').value;
+    const sizeMB=(selectedFile.size/(1024*1024)).toFixed(1)+' MB';
+    const action=targetKind==='quiz'?'Make quiz':'Make cards';
+    const btn=$('#bu-ok'),statusEl=$('#bu-status');
+    btn.disabled=true;
+    statusEl.textContent='Preparing upload…';
+
+    try{
+      if(!authToken) throw new Error('offline');
+      // 1. Request presigned URL (R2 or local fallback)
+      const presignRes=await fetch(`${API_BASE}/materials/presign`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':`Bearer ${authToken}`},
+        body:JSON.stringify({
+          filename:selectedFile.name,
+          contentType:selectedFile.type||'application/octet-stream',
+          sizeBytes:selectedFile.size,
+          courseName
+        })
+      });
+      const presignData=await presignRes.json();
+      if(!presignRes.ok) throw new Error(presignData.error||'Presign failed');
+
+      // 2. Upload file bytes to R2 or local backend endpoint
+      statusEl.textContent=presignData.mode==='r2'?'Uploading to Cloudflare R2…':'Uploading file to server…';
+      if(presignData.mode==='r2'&&presignData.uploadUrl){
+        const r2Res=await fetch(presignData.uploadUrl,{
+          method:'PUT',
+          headers:{'Content-Type':selectedFile.type||'application/octet-stream'},
+          body:selectedFile
+        });
+        if(!r2Res.ok) throw new Error('Cloudflare R2 upload failed');
+      }else{
+        const form=new FormData();
+        form.append('file',selectedFile);
+        const upRes=await fetch(`${API_BASE}/materials/${presignData.materialId}/upload-local`,{
+          method:'POST',
+          headers:{'Authorization':`Bearer ${authToken}`},
+          body:form
+        });
+        const upData=await upRes.json();
+        if(!upRes.ok) throw new Error(upData.error||'Local upload failed');
+      }
+
+      // 3. Trigger background OCR / draft generation job
+      statusEl.textContent='Starting text extraction…';
+      await fetch(`${API_BASE}/materials/${presignData.materialId}/process`,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':`Bearer ${authToken}`},
+        body:JSON.stringify({kind:targetKind,maxItems:10})
+      }).catch(()=>{});
+
+      BG.unshift(['file','Uploaded',selectedFile.name,`${courseName} · ${sizeMB}`,action,presignData.materialId]);
+      saveState();closeM();bag(curBag);
+      toast(`Uploaded ${selectedFile.name} & queued ${targetKind} generation!`);
+    }catch(err){
+      // Fallback to local-only Bag entry when signed out or backend is unreachable
+      if(err&&err.message!=='offline'&&err.name!=='TypeError'){
+        statusEl.textContent=err.message;
+        btn.disabled=false;
+        return;
+      }
+      BG.unshift(['file','Uploaded',selectedFile.name,`${courseName} · ${sizeMB}`,action]);
+      saveState();closeM();bag(curBag);
+      toast('Uploaded locally: '+selectedFile.name);
+    }
   };
 };
 
