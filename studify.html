@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studify – Study Smarter. Track Progress. Level Up.</title>
+<meta name="description" content="Studify is a gamified academic tracker for students featuring Home, Records, Bag, Study Group, Sessions, Profile, and Options with XP, streaks, focus timer, tasks, quizzes, and flashcards.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Titan+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#111;--mut:#5d5d58;--line:#bdbdb6;--sel:#e0e0dd;--g1:#b4bd98;--g2:#fbfbf8;--green:#3bb53f;--bar:#4b8f4f;--bad:#b00020;--pink:#f0c8c8;--btn:#111;--btnink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1c19;--card:#26271f;--ink:#f2f2ee;--mut:#b4b4ac;--line:#5a5b52;--sel:#43443b;--g1:#3b4430;--g2:#1b1c19;--pink:#5a3a3a;--btn:#f2f2ee;--btnink:#111;--bad:#ff7a8e}}
+:root[data-theme="dark"]{--bg:#1b1c19;--card:#26271f;--ink:#f2f2ee;--mut:#b4b4ac;--line:#5a5b52;--sel:#43443b;--g1:#3b4430;--g2:#1b1c19;--pink:#5a3a3a;--btn:#f2f2ee;--btnink:#111;--bad:#ff7a8e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:14px Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}button,input,select,textarea{font:inherit;color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font:400 22px "Titan One",system-ui,sans-serif;color:var(--green);letter-spacing:.5px}
+.mas{width:38px;height:38px;border-radius:50%;background:#222;display:grid;place-items:center;font-size:18px;flex:none}
+.mas-img{width:42px;height:42px;object-fit:contain;flex:none;display:block}
+#auth{display:grid;grid-template-columns:1fr 480px;min-height:100vh}
+.hero{padding:44px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,var(--g1),var(--g2))}
+.hero h2{font-size:36px;line-height:1.15;max-width:420px;margin:0 0 18px}
+.hero p{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 16px;font-weight:600;max-width:400px;margin:8px 0}
+.acard{display:grid;place-items:center;padding:28px}.acard>div{width:100%;max-width:380px}
+.seg{display:flex;background:var(--sel);border-radius:24px;padding:4px;gap:4px}.seg button{flex:1;border:0;background:none;border-radius:20px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer}.seg button.on{background:var(--card);outline:2px solid var(--ink)}
+h1{font-size:28px;margin:18px 0 4px}h2{font-size:16px;margin:0 0 12px}.sub{color:var(--mut);margin:0 0 14px}
+label{display:block;font-weight:800;font-size:12px;margin:12px 0 6px}
+input,select{width:100%;padding:11px 16px;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+input[type=checkbox]{width:auto}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:22px;padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;transition:transform .08s,opacity .15s}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.p{background:var(--btn);color:var(--btnink);border-color:var(--btn)}.btn.w{width:100%;padding:12px}.btn.bad{color:var(--bad);border-color:var(--bad)}
+.linkbtn{border:0;background:none;padding:0;font-weight:800;cursor:pointer;text-decoration:underline;font-size:13px}
+.su{display:none}[data-m=signup] .su{display:block}[data-m=signup] .li{display:none}
+#app{display:none;width:100%;min-height:100vh}
+#app.on{display:flex}#auth.off{display:none}
+aside{width:clamp(220px,17vw,280px);flex:none;padding:20px 14px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+aside .logo{margin-bottom:12px}
+nav a{display:flex;gap:12px;padding:10px 14px;border-radius:26px;font-weight:800;font-size:15px;text-decoration:none}nav a.on{background:var(--sel)}
+.pomo{margin-top:12px;background:var(--pink);border-radius:20px;padding:12px;text-align:center}.pomo b{display:block;font-size:30px;margin:4px 0}
+.me{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px;border-radius:20px;text-decoration:none}.me.on,.gear.on{background:var(--sel)}
+.me .t{flex:1;font-weight:800;font-size:12px}.me small{display:block;color:var(--mut);font-weight:400;font-size:10px}
+.gear{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;text-decoration:none}
+main{flex:1;min-width:0;width:100%;padding:clamp(18px,2vw,32px) clamp(20px,2.5vw,44px) 40px;background:linear-gradient(180deg,var(--g1),var(--g2) 90%)}
+.top{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.top i{flex:1}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:5px 13px;font-weight:800;font-size:12px;cursor:pointer;transition:transform .08s,background .15s}
+.chip:hover{background:var(--sel)}
+.pg{display:none}.pg.on{display:block}
+.g{display:grid;gap:14px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c21{grid-template-columns:2fr 1fr}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:24px}.stat span,small{color:var(--mut);font-size:12px}
+.xp{height:12px;border-radius:8px;background:var(--sel);overflow:hidden}.xp i{display:block;height:100%;background:var(--bar)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:110px;border-bottom:2px solid var(--line)}.chart i{flex:1;background:var(--bar);opacity:.6;border-radius:6px 6px 0 0}
+.li2{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}.li2:last-child{border:0}.li2 .s{flex:1}
+.li2.click{cursor:pointer;border-radius:10px;padding:9px 8px;margin:0 -8px}.li2.click:hover{background:var(--sel)}
+.tag{font-size:11px;font-weight:800;border:1px solid var(--line);border-radius:12px;padding:2px 9px}.tag.h{color:var(--bad);border-color:var(--bad)}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.bar i{flex:1}
+.done .t{text-decoration:line-through;color:var(--mut)}
+.badge{width:52px;height:52px;border-radius:50%;background:var(--sel);display:grid;place-items:center;font-size:22px;border:2px solid transparent;cursor:pointer;transition:transform .1s,border-color .15s}
+.badge:hover{transform:scale(1.08);border-color:var(--bar)}
+.badge.lk{opacity:.55}
+.bd{display:flex;gap:10px;flex-wrap:wrap}
+.av{width:88px;height:88px;border-radius:50%;background:#e5dcf5;display:grid;place-items:center;font-size:40px;flex:none}
+.opt{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.opt:last-child{border:0}.opt .s{flex:1}.opt small{display:block}
+.tg{width:44px;height:26px;border-radius:14px;background:var(--line);border:0;position:relative;cursor:pointer;flex:none}.tg:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s}.tg.on{background:var(--bar)}.tg.on:after{left:21px}
+.dz{border-color:var(--bad)}
+.top{display:none}body[data-pg=bag] .top,body[data-pg=group] .top{display:flex}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.hd h1{margin:0}
+.pm{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}.pm button{border:0;background:none;text-align:left;font-weight:800;font-size:11px;padding:4px 8px;border-radius:6px;cursor:pointer;color:inherit}.pm button.on{background:rgba(255,255,255,.6);color:#111}
+.pomo.s{background:#2b7a82;color:#fff}.pomo.l{background:#252f8f;color:#fff}.pbox{background:rgba(255,255,255,.6);color:#111;border-radius:12px;padding:8px}.pbox b{margin:0 0 6px}.pbox button{border:0;background:#fff;border-radius:6px;padding:4px 18px;font-weight:800;font-size:11px;cursor:pointer;color:#111}
+.cc{padding:0;overflow:hidden}.cc .ch{height:84px;padding:8px;display:flex;justify-content:space-between;align-items:flex-start;color:#fff;font-size:10px;font-weight:800}.cc .ch b.g{font-size:24px;align-self:center}.cc .cb{padding:10px 14px}.cc .tg2{background:rgba(255,255,255,.9);color:#111;border-radius:10px;padding:2px 8px}
+.live{background:#b00020;color:#fff;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:800}
+.lv{display:flex;gap:10px;align-items:center;background:var(--sel);border-radius:20px;padding:6px 14px;font-size:12px;margin-bottom:14px;flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .dh{font-size:11px;font-weight:800;color:var(--mut);text-align:center}
+.cell{min-height:78px;border:1px solid var(--line);border-radius:10px;padding:5px;cursor:pointer;font-size:12px;background:var(--card);text-align:left;display:block;width:100%}.cell.o{opacity:.45}.cell.sel{outline:2px solid #3b7bd9}.cell .n{font-weight:800}.cell.td .n{background:#3b7bd9;color:#fff;border-radius:50%;display:inline-grid;place-items:center;width:20px;height:20px}
+.ev{display:block;margin-top:3px;border-radius:5px;padding:1px 5px;font-size:10px;color:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;overflow-x:auto;padding-bottom:6px}.heat i{border-radius:3px;background:var(--sel)}.heat i.a1{background:#f6d9a8}.heat i.a2{background:#f1b25a}.heat i.a3{background:#e5862b}.heat i.a4{background:#c4571a}
+.th{display:flex;flex-direction:column;gap:6px;height:300px;overflow-y:auto;background:var(--sel);border-radius:14px;padding:10px;margin-top:8px}.bub{background:var(--card);border-radius:14px;padding:7px 12px;max-width:80%;align-self:flex-start;font-size:13px}.bub.mine{background:#4b3b9c;color:#fff;align-self:flex-end}
+.ci-head{text-align:center;padding:6px 0 12px}
+.ci-av{width:76px;height:76px;border-radius:50%;background:#e5dcf5;display:grid;place-items:center;font-size:38px;margin:0 auto 8px}
+.ci-sec{border-top:1px solid var(--line);padding:11px 2px}
+.ci-btn{width:100%;display:flex;justify-content:space-between;align-items:center;border:0;background:none;padding:0;font-weight:800;font-size:13px;cursor:pointer;text-align:left}
+.ci-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+.ci-sw{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;transition:transform .1s}
+.ci-sw.on{border-color:var(--ink);transform:scale(1.15)}
+.ci-body{margin-top:8px;font-size:12px;color:var(--mut)}
+.ci-del{width:100%;border:0;background:none;color:var(--bad);font-weight:800;font-size:13px;text-align:left;padding:11px 2px;cursor:pointer;border-top:1px solid var(--line)}
+.ok{border-color:var(--bar)!important;background:#d7efd8!important;color:#111!important}.no{border-color:var(--bad)!important;background:#f8d7da!important;color:#111!important}.btn:disabled{opacity:.4;cursor:default}.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:50;padding:14px}.ov.on{display:grid}.mc{background:var(--card);color:var(--ink);border-radius:22px;padding:20px;width:100%;max-height:92vh;overflow:auto;border:2px solid var(--line)}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.sw.on{border-color:var(--ink);transform:scale(1.12)}
+/* Toast notifications */
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-weight:700;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:tin .2s ease}
+@keyframes tin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:900px){#auth{grid-template-columns:1fr}.hero{display:none}#app.on{flex-direction:column}aside{width:100%;padding:10px}nav{display:flex;overflow-x:auto}nav a{white-space:nowrap}.pomo,.me{display:none}.c2,.c3,.c4,.c21{grid-template-columns:1fr 1fr}main{padding:16px}}
+@media(max-width:560px){.c2,.c3,.c4,.c21{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<div id="auth" data-m="login">
+  <div class="hero">
+    <div class="logo"><img class="mas-img" src="Gemini_Generated_Image_u2qqefu2qqefu2qq-removebg-preview 1.png" alt="Studify mascot" onerror="this.style.display='none'">STUDIFY</div>
+    <div>
+      <h2>Study Smarter. Track Progress. Level Up.</h2>
+      <p>🔥 Build a daily study streak</p>
+      <p>🎒 Quizzes and flashcards made from your notes</p>
+      <p>👥 Climb the leaderboard with friends</p>
+    </div>
+    <small>© Studify</small>
+  </div>
+  <div class="acard">
+    <div>
+      <div class="seg">
+        <button data-a="login" class="on">Log in</button>
+        <button data-a="signup">Sign up</button>
+      </div>
+      <div class="li">
+        <h1>Welcome back</h1>
+        <p class="sub">Log in to continue your streak.</p>
+        <label for="e1">Email or student number</label>
+        <input id="e1" placeholder="you@school.edu">
+        <label for="p1">Password</label>
+        <input id="p1" type="password" placeholder="Enter your password">
+        <div class="bar" style="margin:12px 0">
+          <label style="margin:0;font-weight:600"><input type="checkbox" id="rem"> Remember me</label>
+          <i></i>
+          <button type="button" class="linkbtn" id="fpw">Forgot password?</button>
+        </div>
+      </div>
+      <div class="su">
+        <h1>Create your account</h1>
+        <p class="sub">Start earning XP in a minute.</p>
+        <label for="n">Full name</label>
+        <input id="n" placeholder="Juan Dela Cruz">
+        <label for="e2">School email</label>
+        <input id="e2" placeholder="you@school.edu">
+        <div class="row">
+          <div><label for="pr">Program</label><input id="pr" placeholder="e.g. BSCpE"></div>
+          <div><label for="yr">Year level</label><select id="yr"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+        </div>
+        <label for="p2">Password</label>
+        <input id="p2" type="password" placeholder="At least 8 characters">
+        <label for="p3">Confirm password</label>
+        <input id="p3" type="password" placeholder="Re-enter password">
+        <p id="err" style="color:var(--bad);font-size:12px;display:none">Passwords don’t match.</p>
+      </div>
+      <button class="btn p w" id="enter" style="margin-top:10px">
+        <span class="li">Log in</span><span class="su">Create account</span>
+      </button>
+      <p class="sub" style="text-align:center;margin-top:14px">
+        <span class="li">New to Studify? <a href="#" data-a="signup"><b>Sign up</b></a></span>
+        <span class="su">Have an account? <a href="#" data-a="login"><b>Log in</b></a></span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <aside>
+    <div class="logo"><img class="mas-img" src="Gemini_Generated_Image_u2qqefu2qqefu2qq-removebg-preview 1.png" alt="Studify mascot" onerror="this.style.display='none'">STUDIFY</div>
+    <nav>
+      <a href="#home" data-p="home">🏠 Home</a>
+      <a href="#records" data-p="records">📁 Records</a>
+      <a href="#bag" data-p="bag">🎒 Bag</a>
+      <a href="#group" data-p="group">👥 Study Group</a>
+      <a href="#sessions" data-p="sessions">🗓️ Sessions</a>
+    </nav>
+    <div class="pomo" id="pomo">
+      <div class="pm">
+        <button data-m="focus" class="on">Pomodoro</button>
+        <button data-m="long">Long Break</button>
+        <button data-m="short">Short Break</button>
+      </div>
+      <div class="pbox">
+        <b id="mini" style="font-size:30px;display:block;text-align:center">25:00</b>
+        <div style="text-align:center"><button id="st">START</button></div>
+      </div>
+    </div>
+    <div class="me">
+      <a class="mas" href="#profile" style="background:#e5dcf5;text-decoration:none">🙂</a>
+      <a href="#profile" data-p="profile" class="t" style="text-decoration:none"><span id="sb-name">Matthew Amos Negrido</span><small id="sb-school">Polytechnic University of the Philippines</small></a>
+      <a href="#options" data-p="options" class="gear" aria-label="Options">⚙️</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- HOME -->
+    <div class="pg" id="home">
+      <h1 style="margin-top:0">Home</h1>
+      <div class="g c4">
+        <div class="box stat"><b>0h</b><span>Study hours this week</span></div>
+        <div class="box stat"><b>0</b><span>Tasks completed</span></div>
+        <div class="box stat"><b>0 days</b><span>Study streak</span></div>
+        <div class="box stat"><b>0 XP</b><span>Level 1 · 500 to next</span><div class="xp" style="margin-top:6px"><i style="width:0%"></i></div></div>
+      </div>
+      <div class="g" style="margin-top:14px">
+        <div class="box">
+          <h2>Study time (hours/day)</h2>
+          <div class="chart"><i style="height:2%"></i><i style="height:2%"></i><i style="height:2%"></i><i style="height:2%"></i><i style="height:2%"></i><i style="height:2%"></i><i style="height:2%"></i></div>
+          <div class="bar" style="font-size:11px;color:var(--mut);margin:6px 0 0;justify-content:space-around"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        </div>
+        <div class="box">
+          <h2>Up next (queue)</h2>
+          <p class="sub" style="margin:6px 0 12px">No upcoming sessions yet.</p>
+          <button class="btn p w" id="fs" style="margin-top:8px">▶ Start focus session</button>
+        </div>
+        <div class="box">
+          <h2>Achievements</h2>
+          <div class="bd" id="home-badges"></div>
+        </div>
+        <div class="box">
+          <h2>Due soon</h2>
+          <p class="sub" style="margin:6px 0 0">No deadlines due soon.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECORDS -->
+    <div class="pg" id="records">
+      <div class="hd"><h1>Records</h1><span class="chip">1st Sem 2026–2027</span></div>
+      <div class="g c4">
+        <div class="box stat"><b id="stat-gwa">—</b><span>GWA</span></div>
+        <div class="box stat"><b id="stat-units">0</b><span>Total units</span></div>
+        <div class="box stat"><b id="stat-subj">0</b><span>Subjects</span></div>
+        <div class="box stat"><b id="stat-fail" style="color:var(--bad)">0</b><span>Failing</span></div>
+      </div>
+      <div class="bar" id="rf" style="margin:14px 0">
+        <small>Sort: Status</small>
+        <button class="btn p" data-f="all">All</button>
+        <button class="btn" data-f="Passing">Passing</button>
+        <button class="btn" data-f="Failing">At risk</button>
+        <i></i>
+        <button class="btn p" id="add-course">+ COURSE</button>
+      </div>
+      <div class="g c3" id="courses"></div>
+    </div>
+
+    <!-- BAG -->
+    <div class="pg" id="bag">
+      <div class="hd"><h1>Bag</h1></div>
+      <div class="top">
+        <button class="chip" data-chip="sem">1st Sem 2026–2027</button>
+        <i></i>
+        <button class="chip" data-chip="streak">🔥 0-day streak</button>
+        <button class="chip" data-chip="invite">Invite to course</button>
+        <button class="chip" data-chip="join">Join with code</button>
+        <button class="chip" data-chip="notif">🔔 <span class="ncnt">0</span></button>
+        <button class="chip" data-chip="xp">Lv 1 · 0/500</button>
+      </div>
+      <p class="sub">Quizzes and flashcards made by Studify, plus your uploaded materials.</p>
+      <div class="bar" id="bf">
+        <button class="btn p" data-k="all">All</button>
+        <button class="btn" data-k="quiz">Quizzes</button>
+        <button class="btn" data-k="deck">Flashcards</button>
+        <button class="btn" data-k="file">My materials</button>
+        <i></i>
+        <button class="btn p" id="bag-upload">⬆ Upload material</button>
+      </div>
+      <div class="g c4" id="bg"></div>
+    </div>
+
+    <!-- COURSE DETAIL -->
+    <div class="pg" id="course">
+      <div class="hd"><a class="btn" id="c-back" href="#records" style="text-decoration:none">← Records</a><span class="chip">1st Sem 2026–2027</span></div>
+      <div class="box bar" style="gap:12px;flex-wrap:nowrap">
+        <div id="cb" style="width:6px;align-self:stretch;border-radius:4px;background:#4b3b9c"></div>
+        <div style="flex:1"><h1 id="cn" style="margin:0;font-size:22px">Differential Equation</h1><small id="cmeta">BSCpE 2-2 · Prof. — · 3 units</small></div>
+        <span class="tag" id="cg">On track</span>
+      </div>
+      <div class="g c2" style="margin-top:14px">
+        <div class="g" style="align-content:start">
+          <div class="box">
+            <h2>Grading setup</h2>
+            <div id="gs"></div>
+            <div class="bar" style="margin:10px 0 6px">
+              <button class="btn" id="ac" style="padding:6px 12px;font-size:12px">+ Add component</button>
+              <small id="gs-tw" style="font-weight:700"></small>
+            </div>
+            <div class="bar" style="margin:10px 0 8px;gap:8px;align-items:center">
+              <small style="font-weight:800">Scale</small>
+              <select id="gs-scale" style="width:auto;padding:6px 10px;font-size:12px">
+                <option value="1.0-5.0">1.0–5.0</option>
+                <option value="pct">Percentage</option>
+              </select>
+              <small style="font-weight:800">Passing mark</small>
+              <input id="gs-pass" type="number" min="50" max="100" value="75" style="width:64px;padding:6px 10px;font-size:12px">
+              <small>%</small>
+            </div>
+            <div class="bar" style="margin:0 0 10px;gap:8px;align-items:center">
+              <small style="font-weight:800">At-risk margin</small>
+              <input id="gs-margin" type="number" min="0" max="30" value="5" style="width:64px;padding:6px 10px;font-size:12px">
+              <small>pts</small>
+            </div>
+            <button class="btn" id="gs-copy" style="padding:6px 12px;font-size:12px">Copy setup from another course</button>
+          </div>
+          <div class="box">
+            <h2>Score log</h2>
+            <div class="row" style="gap:6px;margin-bottom:8px">
+              <input id="lt" placeholder="Title" aria-label="Title" style="flex:1.4;padding:8px 12px">
+              <select id="lb" aria-label="Component" style="flex:1.3;padding:8px 10px"></select>
+              <input id="ls" type="number" min="0" placeholder="Score" aria-label="Score" style="flex:0.9;padding:8px 10px">
+              <input id="lo" type="number" min="1" placeholder="Items" aria-label="Items" style="flex:0.9;padding:8px 10px">
+            </div>
+            <div class="bar" style="margin:0 0 6px">
+              <input id="ld" type="date" aria-label="Date" style="width:auto;padding:7px 12px;font-size:12px">
+              <button class="btn p" id="la" style="padding:7px 18px">Add</button>
+              <small id="le" style="color:var(--bad)"></small>
+            </div>
+            <div class="li2" style="padding:6px 0;font-size:11px;font-weight:800;color:var(--mut)">
+              <span style="flex:1.8">Title</span>
+              <span style="flex:1.2">Component</span>
+              <span style="flex:0.8">Score</span>
+              <span style="flex:0.8">Date</span>
+              <span style="width:62px"></span>
+            </div>
+            <div id="ll"></div>
+          </div>
+        </div>
+        <div class="g" style="align-content:start">
+          <div class="box">
+            <h2>Grade planner</h2>
+            <small><b>Weighted contribution (earned / weight)</b></small>
+            <div id="pc" style="margin-top:12px"></div>
+            <div class="bar" style="margin:14px 0 10px;align-items:center">
+              <small style="font-weight:800;color:var(--ink)">Target grade</small>
+              <input id="gp-target" type="number" step="0.25" min="1" max="5" value="2.00" style="width:82px;padding:6px 10px;font-weight:800">
+            </div>
+            <div id="gp-callout" style="border:2px solid #c9973e;border-radius:12px;padding:10px 12px;font-weight:800;font-size:12px;margin-bottom:10px;background:rgba(201,151,62,.08)"></div>
+            <div id="ps"></div>
+            <small style="display:block;margin-top:10px;line-height:1.4">A component with at least one score is counted as finished. Components with no scores yet are treated as still to come.</small>
+          </div>
+          <div class="box">
+            <h2>Compute</h2>
+            <small>Flags this course complete and shows the final grade on its card and in your GWA.</small><br>
+            <div class="bar" style="margin:10px 0 0">
+              <button class="btn p" id="cp">Compute grade</button>
+              <button class="btn" id="reopen" style="display:none">Reopen course</button>
+            </div>
+            <p id="cr" style="margin:10px 0 0;font-weight:800"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STUDY GROUP -->
+    <div class="pg" id="group">
+      <div class="hd"><h1>Study Group</h1></div>
+      <div class="top">
+        <button class="chip" data-chip="sem">1st Sem 2026–2027</button>
+        <i></i>
+        <button class="chip" data-chip="streak">🔥 0-day streak</button>
+        <button class="chip" data-chip="invite">Invite to course</button>
+        <button class="chip" data-chip="join">Join with code</button>
+        <button class="chip" data-chip="notif">🔔 <span class="ncnt">0</span></button>
+        <button class="chip" data-chip="xp">Lv 1 · 0/500</button>
+      </div>
+      <div class="lv">
+        <span class="live" style="background:var(--mut)">LIVE NOW</span>
+        <span>No live sessions right now.</span>
+      </div>
+      <div class="g c21">
+        <div class="box">
+          <div id="gl">
+            <h2>My courses</h2>
+            <small>Mirrored from your Records. Open a course to play, share materials and see the leaderboard.</small>
+            <div class="g c2" id="gc" style="margin-top:12px"></div>
+          </div>
+          <div id="gd" style="display:none">
+            <button class="btn" id="gb">← All courses</button>
+            <h2 id="gdt" style="margin:12px 0 0;font-size:20px"></h2>
+            <small>BSCpE 2-2 · 24 members · You are #3</small>
+            <div class="seg" id="gt" style="margin:12px 0">
+              <button data-t="play" class="on">Play</button>
+              <button data-t="mat">Materials</button>
+              <button data-t="lb">Leaderboard</button>
+              <button data-t="mem">Members</button>
+            </div>
+            <div id="gp"></div>
+          </div>
+        </div>
+        <div class="box">
+          <div id="cl">
+            <div class="bar"><h2 style="margin:0">Chats</h2></div>
+            <div class="bar"><button class="btn p" id="af">+ Add friend</button><button class="btn" id="ng">New group</button></div>
+            <div id="cli"></div>
+          </div>
+          <div id="ct" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SESSIONS -->
+    <div class="pg" id="sessions">
+      <h1 style="margin-top:0">Sessions</h1>
+      <div class="g c21" style="align-items:start">
+        <div class="g" style="gap:14px">
+          <div class="box">
+            <div class="bar" style="margin-bottom:10px">
+              <h2 id="cal-title" style="margin:0;font-size:20px">December 2026</h2>
+              <button class="btn" id="cal-prev" aria-label="Previous month" style="padding:4px 10px;border-radius:50%">‹</button>
+              <button class="btn" id="cal-next" aria-label="Next month" style="padding:4px 10px;border-radius:50%">›</button>
+              <button class="btn" id="td" style="padding:5px 14px;font-size:12px">Today</button>
+            </div>
+            <div class="cal" id="cal"></div>
+            <div class="bar" style="margin:12px 0 0;gap:12px;font-size:11px;color:var(--mut)">
+              <span style="display:inline-flex;align-items:center;gap:4px"><i style="width:8px;height:8px;border-radius:2px;background:#c62828;display:inline-block"></i> Deadline</span>
+              <span style="display:inline-flex;align-items:center;gap:4px"><i style="width:8px;height:8px;border-radius:2px;background:#d97706;display:inline-block"></i> Errand</span>
+              <span style="display:inline-flex;align-items:center;gap:4px"><i style="width:8px;height:8px;border-radius:2px;background:#7e22ce;display:inline-block"></i> Exam</span>
+              <span style="display:inline-flex;align-items:center;gap:4px"><i style="width:8px;height:8px;border-radius:2px;background:#0d9488;display:inline-block"></i> Study session</span>
+              <span style="display:inline-flex;align-items:center;gap:4px"><i style="width:8px;height:8px;border-radius:2px;background:#52525b;display:inline-block"></i> Other</span>
+            </div>
+          </div>
+          <div class="box">
+            <div class="bar" style="margin-bottom:10px">
+              <h2 id="heat-total" style="margin:0;font-size:15px">0 activities in the last 10 months</h2>
+              <i></i>
+              <span id="heat-cur-streak" class="chip" style="padding:3px 10px;font-size:11px">🔥 Current streak: 0 days</span>
+              <span id="heat-long-streak" class="chip" style="padding:3px 10px;font-size:11px">Longest: 0 days</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="display:flex;flex-direction:column;justify-content:space-between;height:95px;font-size:10px;color:var(--mut);padding:2px 0">
+                <span>Mon</span><span>Wed</span><span>Fri</span>
+              </div>
+              <div class="heat" id="heat" style="flex:1"></div>
+            </div>
+            <div class="bar" style="margin:8px 0 0;font-size:11px;color:var(--mut)">
+              <small>Counts scores logged, games played, Pomodoro sessions and tasks completed. Only you can see this.</small>
+              <i></i>
+              <span style="display:inline-flex;align-items:center;gap:4px">
+                <small>Less</small>
+                <i style="width:10px;height:10px;border-radius:2px;background:var(--sel);display:inline-block"></i>
+                <i style="width:10px;height:10px;border-radius:2px;background:#f6d9a8;display:inline-block"></i>
+                <i style="width:10px;height:10px;border-radius:2px;background:#f1b25a;display:inline-block"></i>
+                <i style="width:10px;height:10px;border-radius:2px;background:#e5862b;display:inline-block"></i>
+                <i style="width:10px;height:10px;border-radius:2px;background:#c4571a;display:inline-block"></i>
+                <small>More</small>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="box" style="align-self:start">
+          <div id="tk-view">
+            <h2 id="dt">Monday, December 21</h2>
+            <button class="btn p w" id="add-task" style="margin-bottom:10px">+ Add a task</button>
+            <div class="bar"><button class="btn" id="un">↶ Undo</button><button class="btn" id="re">↷ Redo</button></div>
+            <div id="tk"></div>
+          </div>
+          <div id="ne-view" style="display:none">
+            <div class="bar" style="margin-bottom:10px">
+              <button class="btn" id="ne-back" aria-label="Back to tasks" style="padding:4px 10px">←</button>
+              <h2 style="margin:0;font-size:18px">New entry</h2>
+            </div>
+            <label style="margin-top:4px">Type</label>
+            <div class="bar" id="ne-types" style="gap:6px;margin:4px 0 8px">
+              <button type="button" class="btn p" data-nt="Deadline" style="padding:5px 12px;font-size:12px">Deadline</button>
+              <button type="button" class="btn" data-nt="Errand" style="padding:5px 12px;font-size:12px">Errand</button>
+              <button type="button" class="btn" data-nt="Exam" style="padding:5px 12px;font-size:12px">Exam</button>
+              <button type="button" class="btn" data-nt="Study Session" style="padding:5px 12px;font-size:12px">Study Session</button>
+              <button type="button" class="btn" data-nt="Other" style="padding:5px 12px;font-size:12px">Other</button>
+            </div>
+            <label for="ne-title">Title</label>
+            <input id="ne-title" placeholder="e.g. Act 3 Submission" style="padding:9px 12px">
+            <div class="row" style="gap:8px">
+              <div><label for="ne-date">Date</label><input id="ne-date" type="date" style="padding:8px 10px;font-size:12px"></div>
+              <div><label for="ne-time">Time (optional)</label><input id="ne-time" type="time" style="padding:8px 10px;font-size:12px"></div>
+            </div>
+            <label for="ne-course">Course (optional)</label>
+            <select id="ne-course" style="padding:8px 12px;font-size:12px"></select>
+            <label>Color</label>
+            <div class="bar" id="ne-colors" style="gap:8px;margin:6px 0 10px"></div>
+            <label for="ne-note">Note (optional)</label>
+            <textarea id="ne-note" rows="2" placeholder="Add details, links, or reminders..." style="width:100%;padding:9px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);resize:vertical;margin-bottom:12px;font-size:12px"></textarea>
+            <button class="btn p w" id="ne-save">Save entry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="pg" id="profile">
+      <h1 style="margin-top:0">Account Profile</h1>
+      <div class="box bar" style="gap:18px;flex-wrap:nowrap">
+        <div class="av">🙂</div>
+        <div style="flex:1">
+          <h2 id="pf-name" style="font-size:22px;margin:0">Matthew Amos Negrido</h2>
+          <p id="pf-sub" class="sub" style="margin:2px 0 8px">BSCpE · 2nd Year · Polytechnic University of the Philippines</p>
+          <div class="xp"><i style="width:0%"></i></div>
+          <small>Level 1 · 0 / 500 XP</small>
+        </div>
+        <button class="btn p" id="pf-edit">Edit profile</button>
+      </div>
+      <div class="g c4" style="margin:14px 0">
+        <div class="box stat"><b>0 days</b><span>Current streak</span></div>
+        <div class="box stat"><b>0h</b><span>Total study time</span></div>
+        <div class="box stat"><b>0</b><span>Tasks completed</span></div>
+        <div class="box stat"><b>0</b><span>Quizzes taken</span></div>
+      </div>
+      <div class="g c21">
+        <div class="box">
+          <h2>Personal information</h2>
+          <div class="row">
+            <div><label for="f1">Full name</label><input id="f1" value="Matthew Amos Negrido"></div>
+            <div><label for="f2">Student number</label><input id="f2" placeholder="2023-00000-MN-0"></div>
+          </div>
+          <label for="f3">School email</label><input id="f3" value="you@school.edu">
+          <label for="f4">School</label><input id="f4" value="Polytechnic University of the Philippines">
+          <div class="row">
+            <div><label for="f5">Program</label><input id="f5" value="BSCpE"></div>
+            <div><label for="f6">Year level</label><select id="f6"><option>1st Year</option><option selected>2nd Year</option><option>3rd Year</option><option>4th Year</option></select></div>
+          </div>
+          <div class="bar" style="margin-top:16px">
+            <button class="btn p" id="pf-save">Save changes</button>
+            <button class="btn" id="pf-cancel">Cancel</button>
+          </div>
+        </div>
+        <div class="g" style="align-content:start">
+          <div class="box">
+            <h2>Achievements</h2>
+            <div class="bd" id="pf-badges"></div>
+            <small>0 of 20 unlocked</small>
+          </div>
+          <div class="box">
+            <h2>Security</h2>
+            <button class="btn w" id="pf-cpw" style="margin-bottom:8px">Change password</button>
+            <button class="btn w" id="out">Log out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTIONS -->
+    <div class="pg" id="options">
+      <h1 style="margin-top:0">Options</h1>
+      <p class="sub">Customize how Studify looks and works for you.</p>
+      <div class="g c2">
+        <div class="g" style="align-content:start">
+          <div class="box">
+            <h2>Appearance</h2>
+            <div class="opt">
+              <div class="s"><b>Theme</b><small>Light, dark, or match your device</small></div>
+              <div class="seg" id="th"><button data-t="light" class="on">Light</button><button data-t="dark">Dark</button><button data-t="auto">Auto</button></div>
+            </div>
+            <div class="opt"><div class="s"><b>Reduce motion</b><small>Fewer animations</small></div><button class="tg" aria-label="Reduce motion"></button></div>
+            <div class="opt"><div class="s"><b>Sound effects</b><small>XP and level-up sounds</small></div><button class="tg on" aria-label="Sound effects"></button></div>
+          </div>
+          <div class="box">
+            <h2>Study preferences</h2>
+            <div class="row">
+              <div><label for="o1">Focus (min)</label><input id="o1" type="number" min="1" max="120" value="25"></div>
+              <div><label for="o2">Short break</label><input id="o2" type="number" min="1" max="60" value="5"></div>
+              <div><label for="o3">Long break</label><input id="o3" type="number" min="1" max="60" value="15"></div>
+            </div>
+            <div class="row">
+              <div><label for="o4">Daily goal (hours)</label><input id="o4" type="number" min="1" max="16" value="2"></div>
+              <div><label for="o5">Week starts on</label><select id="o5"><option>Monday</option><option>Sunday</option></select></div>
+            </div>
+          </div>
+        </div>
+        <div class="g" style="align-content:start">
+          <div class="box">
+            <h2>Notifications</h2>
+            <div class="opt"><div class="s"><b>Study reminders</b><small>Before scheduled sessions</small></div><button class="tg on" aria-label="Study reminders"></button></div>
+            <div class="opt"><div class="s"><b>Streak alerts</b><small>Warn me before I lose my streak</small></div><button class="tg on" aria-label="Streak alerts"></button></div>
+            <div class="opt"><div class="s"><b>Task deadlines</b><small>Due-soon reminders</small></div><button class="tg on" aria-label="Task deadlines"></button></div>
+            <div class="opt"><div class="s"><b>Group invites</b><small>When someone invites me</small></div><button class="tg" aria-label="Group invites"></button></div>
+          </div>
+          <div class="box">
+            <h2>Privacy</h2>
+            <div class="opt"><div class="s"><b>Show me on leaderboards</b><small>Group members can see my XP</small></div><button class="tg on" aria-label="Leaderboards"></button></div>
+            <div class="opt"><div class="s"><b>Public profile</b><small>Anyone with my code can view it</small></div><button class="tg" aria-label="Public profile"></button></div>
+          </div>
+          <div class="box dz">
+            <h2>Danger zone</h2>
+            <div class="bar"><button class="btn" id="opt-export">Export my data</button><button class="btn bad" id="opt-delete">Delete account</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STORAGE_KEY='studify_state_v2';
+
+// ---- Default Seed Data ----
+const defaultComps=()=>[
+  {n:'Quizzes',w:20},
+  {n:'Exams',w:40},
+  {n:'Class Standing',w:20},
+  {n:'Project',w:20}
+];
+
+function getDefaultState(){
+  return {
+    remembered:false,
+    loggedIn:false,
+    profile:{
+      name:'Matthew Amos Negrido',
+      studno:'',
+      email:'you@school.edu',
+      school:'Polytechnic University of the Philippines',
+      program:'BSCpE',
+      year:'2nd Year',
+      xp:0,
+      level:1
+    },
+    options:{
+      theme:'light',
+      reduceMotion:false,
+      soundEffects:true,
+      focus:25,
+      short:5,
+      long:15,
+      dailyGoal:2,
+      weekStart:'Monday',
+      studyReminders:true,
+      streakAlerts:true,
+      taskDeadlines:true,
+      groupInvites:false,
+      showLeaderboards:true,
+      publicProfile:false
+    },
+    courses:[],
+    courseData:{},
+    bag:[],
+    tasks:{},
+    decks:{
+      quiz:[],
+      deck:[]
+    },
+    materials:[],
+    chats:[],
+    addedFriends:[],
+    activityLogs:[]
+  };
+}
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return getDefaultState();
+    const parsed=JSON.parse(raw);
+    const def=getDefaultState();
+    if(!parsed||typeof parsed!=='object') return def;
+    return {
+      ...def,
+      ...parsed,
+      profile:{...def.profile,...(parsed.profile||{})},
+      options:{...def.options,...(parsed.options||{})},
+      courses:Array.isArray(parsed.courses)?parsed.courses:def.courses,
+      courseData:(parsed.courseData&&typeof parsed.courseData==='object')?parsed.courseData:def.courseData,
+      bag:Array.isArray(parsed.bag)?parsed.bag:def.bag,
+      tasks:(parsed.tasks&&typeof parsed.tasks==='object')?parsed.tasks:def.tasks,
+      decks:(parsed.decks&&parsed.decks.quiz&&parsed.decks.deck)?parsed.decks:def.decks,
+      materials:Array.isArray(parsed.materials)?parsed.materials:def.materials,
+      chats:Array.isArray(parsed.chats)?parsed.chats:def.chats,
+      addedFriends:Array.isArray(parsed.addedFriends)?parsed.addedFriends:def.addedFriends,
+      activityLogs:Array.isArray(parsed.activityLogs)?parsed.activityLogs:def.activityLogs
+    };
+  }catch(e){
+    return getDefaultState();
+  }
+}
+
+let state=loadState();
+// ---- Python Backend API Integration (with automatic localStorage fallback) ----
+const API_BASE=(location.protocol==='http:'||location.protocol==='https:')&&location.port==='3000'
+  ?`${location.origin}/api`
+  :'http://localhost:3000/api';
+const TOKEN_KEY='studify_token_v1';
+let authToken=null;
+try{authToken=localStorage.getItem(TOKEN_KEY);}catch(e){}
+let syncTimer=null;
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
+  }catch(e){
+    console.warn('Could not save state to localStorage',e);
+  }
+  if(authToken){
+    clearTimeout(syncTimer);
+    syncTimer=setTimeout(()=>{
+      fetch(`${API_BASE}/state`,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json','Authorization':`Bearer ${authToken}`},
+        body:JSON.stringify({state})
+      }).catch(()=>{});
+    },350);
+  }
+}
+
+function ensureCourseData(idx){
+  if(!state.courseData[idx]){
+    state.courseData[idx]={comps:defaultComps(),logs:[]};
+  }
+  return state.courseData[idx];
+}
+
+// ---- Toast helper ----
+function toast(msg){
+  const t=document.createElement('div');
+  t.className='toast';
+  t.textContent=msg;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .25s';setTimeout(()=>t.remove(),260)},2400);
+}
+
+// ---- Modal helper ----
+const MD=document.createElement('div');
+MD.className='ov';
+MD.innerHTML='<div class="mc" role="dialog" aria-modal="true"></div>';
+document.body.appendChild(MD);
+const mc=MD.firstChild;
+let qt=null;
+const clr=()=>{clearInterval(qt);qt=null};
+function modal(html,w){mc.style.maxWidth=w||'520px';mc.innerHTML=html;MD.classList.add('on')}
+function closeM(){clr();MD.classList.remove('on');mc.innerHTML=''}
+MD.onclick=ev=>{if(ev.target===MD)closeM()};
+addEventListener('keydown',ev=>{if(ev.key==='Escape')closeM()});
+
+// ---- Auth ----
+const A=$('#auth');
+function am(m){A.dataset.m=m;$$('[data-a]').forEach(b=>b.classList.toggle('on',b.tagName==='BUTTON'&&b.dataset.a===m))}
+$$('[data-a]').forEach(b=>b.onclick=e=>{e.preventDefault();am(b.dataset.a)});
+$('#enter').onclick=async()=>{
+  const isSignup=A.dataset.m==='signup';
+  if(isSignup&&$('#p2').value!==$('#p3').value){$('#err').style.display='block';return}
+  $('#err').style.display='none';
+
+  const enterBtn=$('#enter');
+  enterBtn.disabled=true;
+  const email=(isSignup?$('#e2').value:$('#e1').value).trim();
+  const password=isSignup?$('#p2').value:$('#p1').value;
+
+  try{
+    const res=await fetch(`${API_BASE}/auth/${isSignup?'signup':'login'}`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(isSignup?{
+        name:$('#n').value.trim(),
+        email,
+        password,
+        program:$('#pr').value.trim()||'BSCpE',
+        year:$('#yr').value
+      }:{email,password})
+    });
+    const data=await res.json();
+    if(!res.ok){
+      toast(data.error||'Authentication failed');
+      enterBtn.disabled=false;
+      return;
+    }
+    authToken=data.token;
+    try{localStorage.setItem(TOKEN_KEY,authToken);}catch(e){}
+    if(data.state&&typeof data.state==='object'){
+      state={...getDefaultState(),...data.state};
+      try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}
+      // Re-sync live array/object references and re-render all views for the new account
+      C.splice(0,C.length,...(state.courses||[]));
+      state.courses=C;
+      BG.splice(0,BG.length,...(state.bag||[]));
+      state.bag=BG;
+      Object.keys(D).forEach(k=>delete D[k]);
+      Object.assign(D,state.tasks||{});
+      state.tasks=D;
+      MT.splice(0,MT.length,...(state.materials||[]));
+      state.materials=MT;
+      DK.quiz.splice(0,DK.quiz.length,...((state.decks&&state.decks.quiz)||[]));
+      DK.deck.splice(0,DK.deck.length,...((state.decks&&state.decks.deck)||[]));
+      state.decks=DK;
+      CH.splice(0,CH.length,...(state.chats||[]));
+      state.chats=CH;
+      Object.assign(profileState,state.profile||{});
+      state.profile=profileState;
+      if(!Array.isArray(state.activityLogs))state.activityLogs=[];
+      crs('all');bag('all');cal();tk();chl();renderHeatmap();syncProfileUI();syncOptionsUI();
+    }
+  }catch(_offline){
+    // Backend unreachable: fall back to offline/localStorage demo mode
+    if(isSignup&&$('#n').value.trim()){
+      profileState.name=$('#n').value.trim();
+      if($('#e2').value.trim())profileState.email=$('#e2').value.trim();
+      if($('#pr').value.trim())profileState.program=$('#pr').value.trim();
+      profileState.year=$('#yr').value;
+      syncProfileUI();
+    }
+  }finally{
+    enterBtn.disabled=false;
+  }
+
+  state.remembered=!!$('#rem').checked;
+  state.loggedIn=state.remembered;
+  saveState();
+  A.classList.add('off');$('#app').classList.add('on');location.hash='home';route();
+  toast(isSignup?'Account created! Welcome to Studify.':'Welcome back!');
+};
+$('#out').onclick=async()=>{
+  if(authToken){
+    try{
+      await fetch(`${API_BASE}/auth/logout`,{
+        method:'POST',
+        headers:{'Authorization':`Bearer ${authToken}`}
+      });
+    }catch(_e){}
+    authToken=null;
+    try{localStorage.removeItem(TOKEN_KEY);}catch(e){}
+  }
+  state.loggedIn=false;
+  state.remembered=false;
+  saveState();
+  $('#app').classList.remove('on');A.classList.remove('off');am('login');toast('Logged out');
+};
+
+// Forgot password modal
+$('#fpw').onclick=()=>{
+  modal(`<h2 style="font-size:20px;margin:0 0 6px">Reset password</h2>
+  <p class="sub">Enter your school email and we’ll send you a reset link.</p>
+  <label for="fp-email">School email</label>
+  <input id="fp-email" type="email" placeholder="you@school.edu" value="${esc($('#e1').value)}">
+  <small id="fp-err" style="color:var(--bad);display:block;margin-top:6px"></small>
+  <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+    <button class="btn" id="fp-c">Cancel</button>
+    <button class="btn p" id="fp-s">Send reset link</button>
+  </div>`);
+  $('#fp-c').onclick=closeM;
+  $('#fp-s').onclick=()=>{
+    const em=$('#fp-email').value.trim();
+    if(!em||!em.includes('@')){$('#fp-err').textContent='Please enter a valid email address.';return}
+    closeM();
+    toast('Password reset link sent to '+em);
+  };
+};
+
+// ---- Routing ----
+function route(target){
+  const raw=(typeof target==='string'?target:location.hash.slice(1)).replace(/^#/,'');
+  const ok=['home','records','bag','group','sessions','profile','options','course'];
+  const n=ok.includes(raw)?raw:'home';
+  document.body.dataset.pg=n;
+  $$('.pg').forEach(x=>x.classList.toggle('on',x.id===n));
+  $$('[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===(n==='course'?'records':n)));
+  $('.me').classList.toggle('on',n==='profile');
+  scrollTo(0,0);
+}
+// Ensure sidebar links work even when hashchange is restricted in sandboxed previews
+$$('aside a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const h=a.getAttribute('href').slice(1);
+  if(location.hash.slice(1)!==h){try{location.hash=h}catch(err){}}
+  route(h);
+}));
+addEventListener('hashchange',()=>route());
+route();
+
+// ---- Achievements ----
+const BADGES=[
+  {e:'🏅',t:'First Milestone',d:'Locked achievement',u:0,r:'Reach 10 study hours in a week'},
+  {e:'⚡',t:'Speed Learner',d:'Locked achievement',u:0,r:'Complete any quiz with ≥80% score'},
+  {e:'📚',t:'Bookworm',d:'Locked achievement',u:0,r:'Upload lecture notes to your Bag'},
+  {e:'🔥',t:'On a Roll',d:'Locked achievement',u:0,r:'Study at least 15 min for 7 consecutive days'},
+  {e:'?',t:'Night Owl',d:'Locked achievement',u:0,r:'Complete a focus session after 10:00 PM'}
+];
+function renderBadges(){
+  $('#home-badges').innerHTML=BADGES.map((b,i)=>`<button class="badge ${b.u?'':'lk'}" data-bd="${i}" aria-label="${esc(b.t)}">${b.e}</button>`).join('');
+  $('#pf-badges').innerHTML=BADGES.map((b,i)=>`<button class="badge ${b.u?'':'lk'}" data-bd="${i}" aria-label="${esc(b.t)}">${b.e}</button>`).join('');
+  $$('[data-bd]').forEach(btn=>btn.onclick=()=>{
+    const b=BADGES[+btn.dataset.bd];
+    modal(`<div style="text-align:center">
+      <div class="badge ${b.u?'':'lk'}" style="width:72px;height:72px;font-size:32px;margin:0 auto 10px">${b.e}</div>
+      <h2 style="font-size:20px;margin:0 0 4px">${esc(b.t)}</h2>
+      <span class="tag" style="${b.u?'color:var(--bar);border-color:var(--bar)':''}">${b.u?'Unlocked':'Locked'}</span>
+      <p class="sub" style="margin:12px 0 6px">${esc(b.d)}</p>
+      <small>Requirement: ${esc(b.r)}</small>
+      <div style="margin-top:16px"><button class="btn p" id="bd-ok">Close</button></div>
+    </div>`,'380px');
+    $('#bd-ok').onclick=closeM;
+  });
+}
+renderBadges();
+
+// ---- Home interactive items ----
+$$('#home [data-jump]').forEach(el=>el.onclick=()=>{
+  const j=el.dataset.jump;
+  if(j==='focus'){if(!id)start();toast('Focus timer started!')}
+  else if(j==='sessions'){location.hash='sessions'}
+  else if(j.startsWith('sessions-')){sel=+j.split('-')[1];cal();tk();location.hash='sessions'}
+});
+
+// ---- Top bar chips & Notifications ----
+const NOTIFS=[];
+function updateNotifCount(){
+  const cnt=NOTIFS.filter(n=>!n.read).length;
+  $$('.ncnt').forEach(el=>el.textContent=cnt);
+}
+function handleChip(type){
+  if(type==='sem'){toast('Showing 1st Sem 2026–2027')}
+  else if(type==='streak'){
+    const {cur}=computeStreaksLocal(state.activityLogs);
+    modal(`<h2 style="font-size:20px;margin:0 0 6px">🔥 ${cur}-Day Study Streak</h2>
+    <p class="sub">${cur>0?'Keep studying daily to extend your streak!':'Complete a task, focus session, or log a score to start your streak.'}</p>
+    <div style="text-align:right"><button class="btn p" id="st-ok">Keep it up!</button></div>`,'400px');
+    $('#st-ok').onclick=closeM;
+  }
+  else if(type==='invite'){
+    const link='https://studify.app/join/BSCPE-2026';
+    modal(`<h2 style="font-size:20px;margin:0 0 6px">Invite to course</h2>
+    <p class="sub">Share this link with your classmates so they can join your Study Group.</p>
+    <div class="row"><input id="inv-link" readonly value="${link}"><button class="btn p" id="inv-copy" style="flex:none">Copy</button></div>
+    <div style="text-align:right;margin-top:14px"><button class="btn" id="inv-c">Close</button></div>`);
+    $('#inv-c').onclick=closeM;
+    $('#inv-copy').onclick=()=>{
+      const inp=$('#inv-link');inp.select();
+      try{document.execCommand('copy');toast('Invite link copied!')}catch(e){toast('Link ready to copy')}
+    };
+  }
+  else if(type==='join'){
+    modal(`<h2 style="font-size:20px;margin:0 0 6px">Join with code</h2>
+    <p class="sub">Enter the 4–8 character room or course code.</p>
+    <input id="jc-in" placeholder="e.g. AB12" style="text-transform:uppercase;letter-spacing:2px;font-weight:800">
+    <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+      <button class="btn" id="jc-c">Cancel</button>
+      <button class="btn p" id="jc-go">Join</button>
+    </div>`,'400px');
+    $('#jc-c').onclick=closeM;
+    $('#jc-go').onclick=()=>{
+      const code=$('#jc-in').value.trim().toUpperCase();
+      if(!code){toast('Enter a code first');return}
+      closeM();toast('Joined code '+code+'!');
+    };
+  }
+  else if(type==='notif'){
+    const renderN=()=>{
+      modal(`<div class="bar"><h2 style="font-size:20px;margin:0">Notifications</h2><i></i><button class="btn" id="n-all">Mark all read</button></div>
+      <div>${NOTIFS.length?NOTIFS.map((n,i)=>`<div class="li2" style="opacity:${n.read?.55:1}">
+        <span class="s">${esc(n.t)}<br><small>${n.time}</small></span>
+        ${n.read?'<small>Read</small>':`<button class="btn" data-nr="${i}" style="padding:4px 10px">Mark read</button>`}
+      </div>`).join(''):'<small>No notifications yet.</small>'}</div>
+      <div style="text-align:right;margin-top:12px"><button class="btn p" id="n-c">Close</button></div>`,'460px');
+      $('#n-c').onclick=closeM;
+      $('#n-all').onclick=()=>{NOTIFS.forEach(n=>n.read=1);updateNotifCount();renderN();toast('All notifications marked read')};
+      $$('[data-nr]').forEach(b=>b.onclick=()=>{NOTIFS[+b.dataset.nr].read=1;updateNotifCount();renderN()});
+    };
+    renderN();
+  }
+  else if(type==='xp'){
+    const xp=profileState.xp||0,lvl=profileState.level||1;
+    modal(`<h2 style="font-size:20px;margin:0 0 6px">Level ${lvl} · XP Breakdown</h2>
+    <div class="xp" style="margin:10px 0 4px"><i style="width:${Math.min(100,xp/5)}%"></i></div>
+    <small>${xp} / 500 XP · ${Math.max(0,500-xp)} XP to Level ${lvl+1}</small>
+    <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+      <button class="btn" id="xp-p">View profile</button>
+      <button class="btn p" id="xp-c">Close</button>
+    </div>`,'420px');
+    $('#xp-c').onclick=closeM;
+    $('#xp-p').onclick=()=>{closeM();location.hash='profile'};
+  }
+}
+$$('[data-chip]').forEach(b=>b.onclick=()=>handleChip(b.dataset.chip));
+
+// ---- Courses ----
+const C=state.courses;
+const cc=(c,t)=>`<div class="box cc" ${t?'data-g':'data-c'}="${C.indexOf(c)}" style="cursor:pointer"><div class="ch" style="background:${c[1]}"><span class="tg2">${c[2]}</span>${c[4]&&!t?'<b class="g">'+c[4]+'</b>':''}${t&&c[5]?'<span class="live">● Live</span>':'<span class="tg2">'+c[3]+'</span>'}</div><div class="cb"><small>BSCpE 2-2</small><br><b>${esc(c[0])}</b><br><small>Prof. —</small></div></div>`;
+let curFilter='all';
+function updateRecordStats(){
+  const units=C.reduce((s,c)=>s+(parseInt(c[2],10)||0),0);
+  const fail=C.filter(c=>c[3]==='Failing').length;
+  let wSum=0,gUnits=0;
+  C.forEach(c=>{
+    const gv=parseFloat(c[4]);
+    const uv=parseInt(c[2],10)||0;
+    if(!isNaN(gv)&&uv>0){wSum+=gv*uv;gUnits+=uv;}
+  });
+  const gwaEl=$('#stat-gwa');
+  if(gwaEl) gwaEl.textContent=gUnits>0?(wSum/gUnits).toFixed(2):'—';
+  $('#stat-units').textContent=units;
+  $('#stat-subj').textContent=C.length;
+  $('#stat-fail').textContent=fail;
+}
+function crs(f){
+  curFilter=f;
+  const list=C.filter(c=>f==='all'||c[3]===f);
+  $('#courses').innerHTML=list.length?list.map(c=>cc(c)).join(''):'<div class="box" style="grid-column:1/-1;text-align:center"><p class="sub" style="margin:6px 0">No courses yet. Click <b>+ COURSE</b> to add your first subject.</p></div>';
+  $$('#rf [data-f]').forEach(x=>x.classList.toggle('p',x.dataset.f===f));
+  $('#gc').innerHTML=C.length?C.slice(0,6).map(c=>cc(c,1)).join(''):'<div class="box" style="grid-column:1/-1;text-align:center"><p class="sub" style="margin:6px 0">No courses yet. Add courses in <b>Records</b> to see them here.</p></div>';
+  updateRecordStats();
+}
+$$('#rf [data-f]').forEach(b=>b.onclick=()=>crs(b.dataset.f));
+crs('all');
+
+// Add new course modal
+const COLORS=['#4b3b9c','#8d8ce0','#2f6b2f','#c46f23','#9a8238','#a40000','#2b7a82','#7a3b6b'];
+$('#add-course').onclick=()=>{
+  let pick=COLORS[0];
+  modal(`<h2 style="font-size:20px;margin:0 0 6px">Add course</h2>
+  <label for="nc-n">Course name</label><input id="nc-n" placeholder="e.g. Linear Algebra">
+  <div class="row">
+    <div><label for="nc-u">Units</label><select id="nc-u"><option>1 unit</option><option>2 units</option><option selected>3 units</option><option>4 units</option></select></div>
+    <div><label for="nc-s">Status</label><select id="nc-s"><option>Not taken</option><option>Passing</option><option>Failing</option><option>Set up grading</option></select></div>
+  </div>
+  <label>Color</label>
+  <div class="bar" id="nc-c">${COLORS.map((c,i)=>`<button type="button" class="sw ${i===0?'on':''}" data-sw="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+  <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+    <button class="btn" id="nc-x">Cancel</button>
+    <button class="btn p" id="nc-ok">Add course</button>
+  </div>`,'460px');
+  $$('#nc-c .sw').forEach(s=>s.onclick=()=>{pick=s.dataset.sw;$$('#nc-c .sw').forEach(x=>x.classList.toggle('on',x===s))});
+  $('#nc-x').onclick=closeM;
+  $('#nc-ok').onclick=()=>{
+    const nm=$('#nc-n').value.trim();
+    if(!nm){toast('Please enter a course name');return}
+    const newIdx=C.length;
+    C.push([nm,pick,$('#nc-u').value,$('#nc-s').value,'',0]);
+    state.courseData[newIdx]={comps:defaultComps(),logs:[]};
+    saveState();
+    closeM();crs(curFilter);toast('Added '+nm);
+  };
+};
+
+// ---- Bag ----
+const BG=state.bag;
+let curBag='all';
+function bag(k){
+  curBag=k;
+  const list=BG.filter(b=>k==='all'||b[0]===k);
+  $('#bg').innerHTML=list.length?list.map(b=>{
+    const idx=BG.indexOf(b);
+    return `<div class="box"><span class="tag">${esc(b[1])}</span><h2 style="margin:8px 0 2px">${esc(b[2])}</h2><small>${esc(b[3])}</small><br><br><button class="btn" data-bg="${idx}">${esc(b[4])}</button></div>`;
+  }).join(''):'<div class="box" style="grid-column:1/-1;text-align:center"><p class="sub" style="margin:6px 0">Your bag is empty. Upload study materials to generate quizzes and flashcards.</p></div>';
+  $$('#bf [data-k]').forEach(x=>x.classList.toggle('p',x.dataset.k===k));
+  $$('#bg [data-bg]').forEach(btn=>btn.onclick=()=>openBagItem(+btn.dataset.bg));
+}
+$$('#bf [data-k]').forEach(b=>b.onclick=()=>bag(b.dataset.k));
+bag('all');
+
+// Play quiz or flashcards in a modal
+function openQuizModal(title,questions){
+  let qi=0,qs=0,qa=null;
+  const render=()=>{
+    const q=questions[qi];
+    if(!q){
+      modal(`<h2 style="font-size:20px;margin:0 0 8px">${esc(title)} complete!</h2>
+      <p>You scored <b>${qs}/${questions.length}</b> · +${qs*20} XP</p>
+      <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+        <button class="btn" id="qm-r">Play again</button>
+        <button class="btn p" id="qm-c">Done</button>
+      </div>`,'460px');
+      $('#qm-r').onclick=()=>{qi=qs=0;qa=null;render()};
+      $('#qm-c').onclick=closeM;
+      return;
+    }
+    modal(`<div class="bar"><small>${esc(title)} · Q${qi+1}/${questions.length}</small><i></i><button class="btn" id="qm-x" style="padding:2px 10px">×</button></div>
+    <h2 style="margin:6px 0 12px">${esc(q.q)}</h2>
+    ${q.o.map((o,i)=>`<button class="btn w ${qa!==null?(i===q.a?'ok':i===qa?'no':''):''}" data-qo="${i}" style="margin-bottom:8px;text-align:left">${esc(o)}</button>`).join('')}
+    ${qa!==null?'<div style="text-align:right;margin-top:8px"><button class="btn p" id="qm-n">Next</button></div>':''}`,'500px');
+    $('#qm-x').onclick=closeM;
+    $$('[data-qo]').forEach(b=>b.onclick=()=>{if(qa!==null)return;qa=+b.dataset.qo;if(qa===q.a)qs++;render()});
+    if(qa!==null)$('#qm-n').onclick=()=>{qi++;qa=null;render()};
+  };
+  render();
+}
+function openDeckModal(title,deckCards){
+  let di=0,df=0;
+  const render=()=>{
+    const c=deckCards[di];
+    modal(`<div class="bar"><small>${esc(title)} · Card ${di+1}/${deckCards.length}</small><i></i><button class="btn" id="dm-x" style="padding:2px 10px">×</button></div>
+    <button class="box" id="dm-flip" style="width:100%;min-height:130px;margin:10px 0;cursor:pointer;font-weight:800;font-size:17px">${esc(df?c[1]:c[0])}</button>
+    <small style="display:block;text-align:center;margin-bottom:10px">${df?'Back (tap to flip)':'Front (tap to flip)'}</small>
+    <div class="bar" style="justify-content:center">
+      <button class="btn" id="dm-p" ${di?'':'disabled'}>← Prev</button>
+      <button class="btn" id="dm-n" ${di<deckCards.length-1?'':'disabled'}>Next →</button>
+      <button class="btn p" id="dm-d">Done</button>
+    </div>`,'480px');
+    $('#dm-x').onclick=$('#dm-d').onclick=closeM;
+    $('#dm-flip').onclick=()=>{df^=1;render()};
+    $('#dm-p').onclick=()=>{di--;df=0;render()};
+    $('#dm-n').onclick=()=>{di++;df=0;render()};
+  };
+  render();
+}
+function openBagItem(idx){
+  const item=BG[idx];
+  if(item[0]==='quiz') openQuizModal(item[2],QZ);
+  else if(item[0]==='deck') openDeckModal(item[2],FC);
+  else if(item[4]==='Make quiz'){
+    const nm=item[2].replace(/\.[^.]+$/,'')+' Quiz';
+    BG.unshift(['quiz','Auto',nm,'4 questions · Just generated','Start']);
+    saveState();bag(curBag);toast('Created '+nm+'!');
+  } else {
+    const nm=item[2].replace(/\.[^.]+$/,'')+' Cards';
+    BG.unshift(['deck','Auto',nm,'4 cards · Just generated','Review']);
+    saveState();bag(curBag);toast('Created '+nm+'!');
+  }
+}
+
+// Upload material button handler
+$('#bag-upload').onclick=()=>{
+  modal(`<h2 style="font-size:20px;margin:0 0 6px">Upload material</h2>
+  <p class="sub">Add a PDF, DOCX, or PPTX file to your Bag.</p>
+  <label class="box" style="display:block;border-style:dashed;text-align:center;cursor:pointer;margin:12px 0;padding:22px 16px">
+    <span style="font-weight:700">⬆ Choose a file</span><br>
+    <small id="bu-name">No file selected</small>
+    <input type="file" id="bu-file" hidden>
+  </label>
+  <label for="bu-course">Course</label>
+  <select id="bu-course">${C.map(c=>`<option value="${esc(c[0])}">${esc(c[0])}</option>`).join('')}</select>
+  <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+    <button class="btn" id="bu-c">Cancel</button>
+    <button class="btn p" id="bu-ok">Upload</button>
+  </div>`,'460px');
+  let selectedFile=null;
+  $('#bu-file').onchange=ev=>{selectedFile=ev.target.files[0];if(selectedFile)$('#bu-name').textContent=selectedFile.name};
+  $('#bu-c').onclick=closeM;
+  $('#bu-ok').onclick=()=>{
+    if(!selectedFile){toast('Choose a file first');return}
+    const sizeMB=(selectedFile.size/(1024*1024)).toFixed(1)+' MB';
+    const action=BG.length%2===0?'Make quiz':'Make cards';
+    BG.unshift(['file','Uploaded',selectedFile.name,`${$('#bu-course').value} · ${sizeMB}`,action]);
+    saveState();closeM();bag(curBag);toast('Uploaded '+selectedFile.name);
+  };
+};
+
+// ---- Calendar + Tasks with Undo/Redo + Inline New Entry ----
+const D=state.tasks;
+const nowDate=new Date();
+let calYear=nowDate.getFullYear(),calMonth=nowDate.getMonth();
+let sel=nowDate.getDate(),U=[],R=[];const TD=nowDate.getDate(),TD_Y=nowDate.getFullYear(),TD_M=nowDate.getMonth(),N=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MNAME=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const NE_COLORS=['#e53935','#fdd835','#4dd0e1','#66bb6a','#ab47bc','#1e88e5','#fb8c00'];
+let neType='Deadline',neColor=NE_COLORS[0];
+
+function cal(){
+  $('#cal-title').textContent=`${MNAME[calMonth]} ${calYear}`;
+  let o='SUN MON TUE WED THU FRI SAT'.split(' ').map(x=>`<div class="dh">${x}</div>`).join('');
+  const first=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const prevDays=new Date(calYear,calMonth,0).getDate();
+  for(let i=0;i<35;i++){
+    const n=i-first+1;
+    const isPrev=n<1,isNext=n>daysInMonth,out=isPrev||isNext;
+    const dn=isPrev?prevDays+n:isNext?n-daysInMonth:n;
+    const dayTasks=(!out&&calYear===TD_Y&&calMonth===TD_M&&D[n])?D[n]:[];
+    const ev=dayTasks.slice(0,2).map(e=>`<span class="ev" style="background:${e.c}">${esc(e.t)}</span>`).join('');
+    const more=dayTasks.length>2?`<small style="display:block;font-size:10px;margin-top:2px">+${dayTasks.length-2} more</small>`:'';
+    const isToday=!out&&calYear===TD_Y&&calMonth===TD_M&&n===TD;
+    const lbl=isPrev?`${dn}`:isNext?`${MNAME[(calMonth+1)%12].slice(0,3)} ${dn}`:(n===1?`${MNAME[calMonth].slice(0,3)} 1`:`${dn}`);
+    o+=`<button class="cell ${out?'o':''} ${!out&&n===sel?'sel':''} ${isToday?'td':''}" data-d="${out?'':n}"><span class="n">${lbl}</span>${ev}${more}</button>`;
+  }
+  $('#cal').innerHTML=o;
+  $$('.cell[data-d]').forEach(c=>c.onclick=()=>{if(c.dataset.d){sel=+c.dataset.d;cal();tk()}});
+  const dow=new Date(calYear,calMonth,sel).getDay();
+  $('#dt').textContent=`${N[dow]}, ${MNAME[calMonth]} ${sel}`;
+}
+addEventListener('keydown',ev=>{
+  if((ev.ctrlKey||ev.metaKey)&&ev.key==='Enter'&&B&&$('#bdy')&&MD.classList.contains('on')){
+    ev.preventDefault();
+    const L=B.k==='quiz'?B.qs:B.cs;
+    L.push(B.k==='quiz'?nq():nc());
+    B.i=L.length-1;B.pv=false;bd();
+  }
+});
+function tk(){
+  const L=(calYear===TD_Y&&calMonth===TD_M&&D[sel])?D[sel]:[];
+  const dow=new Date(calYear,calMonth,sel).getDay();
+  $('#dt').textContent=`${N[dow]}, ${MNAME[calMonth]} ${sel}`;
+  $('#tk').innerHTML=L.length?L.map((x,i)=>`<div class="li2 ${x.d?'done':''}"><input type="checkbox" data-i="${i}" ${x.d?'checked':''} aria-label="Done"><span class="s t">${esc(x.t)}<br><small>${esc(x.s)}</small>${x.note?`<br><small style="color:var(--ink);opacity:.78;display:inline-block;margin-top:2px">📝 ${esc(x.note)}</small>`:''}</span></div>`).join(''):'<small>Nothing planned. Enjoy the break!</small>';
+  $('#un').disabled=!U.length;$('#re').disabled=!R.length;
+  $$('#tk input').forEach(c=>c.onchange=()=>{
+    U.push([sel,+c.dataset.i]);R=[];
+    const taskItem=D[sel][+c.dataset.i];
+    taskItem.d^=1;
+    if(taskItem.d) logActivity('task_done',taskItem.t,10);
+    saveState();tk();cal();
+  });
+}
+const flip=a=>{D[a[0]][a[1]].d^=1;sel=a[0];saveState();cal();tk()};
+$('#un').onclick=()=>{const a=U.pop();R.push(a);flip(a)};
+$('#re').onclick=()=>{const a=R.pop();U.push(a);flip(a)};
+$('#td').onclick=()=>{calYear=TD_Y;calMonth=TD_M;sel=TD;cal();tk()};
+$('#cal-prev').onclick=()=>{calMonth--;if(calMonth<0){calMonth=11;calYear--}sel=1;cal();tk()};
+$('#cal-next').onclick=()=>{calMonth++;if(calMonth>11){calMonth=0;calYear++}sel=1;cal();tk()};
+cal();tk();
+
+// Inline "New entry" form toggle
+function showNewEntry(){
+  $('#tk-view').style.display='none';
+  $('#ne-view').style.display='block';
+  $('#ne-title').value='';
+  const mm=String(calMonth+1).padStart(2,'0'),dd=String(sel).padStart(2,'0');
+  $('#ne-date').value=`${calYear}-${mm}-${dd}`;
+  $('#ne-time').value='';
+  $('#ne-note').value='';
+  $('#ne-course').innerHTML='<option value="">None</option>'+C.map(c=>`<option value="${esc(c[0])}">${esc(c[0])}</option>`).join('');
+  $('#ne-colors').innerHTML=NE_COLORS.map((c,i)=>`<button type="button" class="sw ${c===neColor?'on':''}" data-nec="${c}" style="background:${c};width:24px;height:24px" aria-label="Color ${c}"></button>`).join('');
+  $$('#ne-colors [data-nec]').forEach(sw=>sw.onclick=()=>{
+    neColor=sw.dataset.nec;
+    $$('#ne-colors [data-nec]').forEach(x=>x.classList.toggle('on',x===sw));
+  });
+  $('#ne-title').focus();
+}
+$$('#ne-types [data-nt]').forEach(b=>b.onclick=()=>{
+  neType=b.dataset.nt;
+  $$('#ne-types [data-nt]').forEach(x=>x.classList.toggle('p',x===b));
+});
+$('#add-task').onclick=showNewEntry;
+$('#ne-back').onclick=()=>{$('#ne-view').style.display='none';$('#tk-view').style.display='block'};
+$('#ne-save').onclick=()=>{
+  const title=$('#ne-title').value.trim();
+  if(!title){toast('Enter a title for your entry');return}
+  const dateVal=$('#ne-date').value;
+  let day=sel;
+  if(dateVal){const parts=dateVal.split('-');day=parseInt(parts[2],10)||sel;}
+  const tm=$('#ne-time').value;
+  const cr=$('#ne-course').value;
+  const note=$('#ne-note').value.trim();
+  const meta=[neType,cr,tm].filter(Boolean).join(' · ');
+  if(!D[day])D[day]=[];
+  D[day].push({t:title,c:neColor,s:meta,note,d:0});
+  sel=day;calYear=2026;calMonth=11;
+  saveState();
+  $('#ne-view').style.display='none';
+  $('#tk-view').style.display='block';
+  cal();tk();
+  toast('Saved entry to '+MNAME[calMonth]+' '+day);
+};
+
+// Heatmap & Activity Logging (301 cells = 43 weeks)
+function isoDay(d){
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),dy=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${dy}`;
+}
+function computeStreaksLocal(logs){
+  const uniq=[...new Set((logs||[]).map(x=>x.date).filter(Boolean))].sort();
+  if(!uniq.length) return {cur:0,longest:0};
+  let longest=1,run=1;
+  for(let i=1;i<uniq.length;i++){
+    const diff=(new Date(uniq[i]+'T00:00:00')-new Date(uniq[i-1]+'T00:00:00'))/86400000;
+    if(Math.round(diff)===1){run++;if(run>longest)longest=run;}else{run=1;}
+  }
+  const set=new Set(uniq);
+  const d=new Date();
+  let cursor=isoDay(d);
+  if(!set.has(cursor)){
+    d.setDate(d.getDate()-1);
+    cursor=isoDay(d);
+    if(!set.has(cursor)) return {cur:0,longest};
+  }
+  let cur=0;
+  while(set.has(cursor)){cur++;d.setDate(d.getDate()-1);cursor=isoDay(d);}
+  return {cur,longest};
+}
+function renderHeatmap(){
+  const heatEl=$('#heat');
+  if(!heatEl) return;
+  const logs=Array.isArray(state.activityLogs)?state.activityLogs:[];
+  const counts={};
+  logs.forEach(x=>{if(x&&x.date)counts[x.date]=(counts[x.date]||0)+1;});
+  const today=new Date();
+  today.setHours(0,0,0,0);
+  const start=new Date(today);
+  start.setDate(today.getDate()-300);
+  let out='',total=0;
+  for(let i=0;i<301;i++){
+    const curDate=new Date(start);
+    curDate.setDate(start.getDate()+i);
+    const key=isoDay(curDate);
+    const c=counts[key]||0;
+    total+=c;
+    const lvl=c===0?'':c===1?'a1':c<=3?'a2':c<=5?'a3':'a4';
+    out+=`<i class="${lvl}" title="${key}: ${c} activit${c===1?'y':'ies'}"></i>`;
+  }
+  heatEl.innerHTML=out;
+  const {cur,longest}=computeStreaksLocal(logs);
+  if($('#heat-total')) $('#heat-total').textContent=`${total} activit${total===1?'y':'ies'} in the last 10 months`;
+  if($('#heat-cur-streak')) $('#heat-cur-streak').textContent=`🔥 Current streak: ${cur} day${cur===1?'':'s'}`;
+  if($('#heat-long-streak')) $('#heat-long-streak').textContent=`Longest: ${longest} day${longest===1?'':'s'}`;
+}
+function logActivity(actionType,label='',xp=0){
+  if(!Array.isArray(state.activityLogs)) state.activityLogs=[];
+  const todayKey=isoDay(new Date());
+  state.activityLogs.push({date:todayKey,type:actionType,label,xp});
+  saveState();
+  renderHeatmap();
+  if(authToken){
+    fetch(`${API_BASE}/activity`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':`Bearer ${authToken}`},
+      body:JSON.stringify({actionType,label,xp,date:todayKey})
+    }).catch(()=>{});
+  }
+}
+renderHeatmap();
+
+// ---- Sidebar Pomodoro Timer ----
+const pDurs={focus:state.options.focus,short:state.options.short,long:state.options.long};
+let pMode='focus',s2=pDurs.focus*60,id=null;
+const P=$('#pomo');
+const ft=()=>String(Math.floor(s2/60)).padStart(2,'0')+':'+String(s2%60).padStart(2,'0');
+const stop=()=>{clearInterval(id);id=null;$('#st').textContent='START'};
+function start(){
+  if(id){stop();return}
+  $('#st').textContent='PAUSE';
+  id=setInterval(()=>{if(--s2<=0){s2=0;stop();logActivity('pomodoro','Completed focus session',25);toast('Timer finished! Great work.')}$('#mini').textContent=ft()},1000);
+}
+$('#mini').textContent=ft();
+$('#st').onclick=start;
+$('#fs').onclick=()=>{if(!id){start();toast('Focus session started!')}};
+$$('#pomo .pm button').forEach(b=>b.onclick=()=>{
+  stop();pMode=b.dataset.m;s2=pDurs[pMode]*60;
+  $('#mini').textContent=ft();
+  $$('#pomo .pm button').forEach(x=>x.classList.toggle('on',x===b));
+  P.className='pomo'+(pMode==='short'?' s':pMode==='long'?' l':'');
+});
+
+// ---- Course Card (Independent Per-Course Grading Setup & Score Log) ----
+let cur=0;
+const gr=p=>p>=97?'1.00':p>=94?'1.25':p>=91?'1.50':p>=88?'1.75':p>=85?'2.00':p>=82?'2.25':p>=79?'2.50':p>=76?'2.75':p>=75?'3.00':'5.00';
+const targetToPct=g=>{
+  const v=parseFloat(g);
+  if(v<=1.0)return 97;if(v<=1.25)return 94;if(v<=1.5)return 91;if(v<=1.75)return 88;
+  if(v<=2.0)return 85;if(v<=2.25)return 82;if(v<=2.5)return 79;if(v<=2.75)return 76;
+  if(v<=3.0)return 75;return 75;
+};
+function calc(cd){
+  const comps=cd.comps,LG=cd.logs;
+  let e=0,gw=0,tw=0;
+  const av=comps.map(c=>{
+    tw+=c.w;
+    const L=LG.filter(x=>x.b===c.n);
+    if(!L.length)return null;
+    let a;
+    if((c.m||'avg')==='total'){
+      a=L.reduce((s,x)=>s+x.s,0)/L.reduce((s,x)=>s+x.o,0)*100;
+    }else{
+      a=L.reduce((s,x)=>s+(x.s/x.o*100),0)/L.length;
+    }
+    e+=a*c.w/100;gw+=c.w;return a;
+  });
+  return{av,e,gw,tw};
+}
+function syncCourseStatus(idx,cu,passMark,margin){
+  const c0=C[idx];
+  if(!c0) return;
+  if(cu==null){
+    c0[3]='Not taken';
+    c0[4]='';
+  }else{
+    c0[3]=cu>=passMark?'Passing':'Failing';
+    c0[4]=gr(cu);
+  }
+  crs(curFilter);
+}
+function course(){
+  const cd=ensureCourseData(cur),comps=cd.comps,LG=cd.logs;
+  if(cd.scale==null)cd.scale='1.0-5.0';
+  if(cd.pass==null)cd.pass=75;
+  if(cd.margin==null)cd.margin=5;
+  if(cd.target==null)cd.target=2.00;
+  comps.forEach(c=>{if(!c.m)c.m='avg'});
+  const k=calc(cd),c0=C[cur];
+  $('#cn').textContent=c0[0];$('#cb').style.background=c0[1];$('#cmeta').textContent='BSCpE 2-2 · Prof. — · '+c0[2];
+  $('#gs-scale').value=cd.scale;$('#gs-pass').value=cd.pass;$('#gs-margin').value=cd.margin;$('#gp-target').value=Number(cd.target).toFixed(2);
+  if(!$('#ld').value)$('#ld').value=new Date().toISOString().slice(0,10);
+
+  $('#gs').innerHTML=comps.map((c,i)=>`<div class="row" style="margin-bottom:8px;align-items:center;gap:6px">
+    <input data-n="${i}" value="${esc(c.n)}" aria-label="Component name" style="flex:1.8;padding:7px 12px;font-size:13px">
+    <input data-w="${i}" type="number" min="0" max="100" value="${c.w}" aria-label="Weight percent" style="flex:0.65;max-width:72px;padding:7px 8px;font-size:13px">
+    <select data-m="${i}" aria-label="Calculation mode" style="flex:1.15;padding:7px 8px;font-size:12px">
+      <option value="avg" ${c.m==='avg'?'selected':''}>Avg of items</option>
+      <option value="total" ${c.m==='total'?'selected':''}>Total points</option>
+    </select>
+    <button class="btn" data-dc="${i}" aria-label="Delete component" title="Delete component" style="flex:none;padding:5px 10px" ${comps.length<=1?'disabled':''}>×</button>
+  </div>`).join('');
+  $('#gs-tw').style.color=k.tw===100?'var(--bar)':'var(--bad)';
+  $('#gs-tw').textContent=`Total weight: ${k.tw}%${k.tw===100?'':' · must equal 100%'}`;
+
+  $$('#gs [data-n]').forEach(i=>i.onchange=()=>{const o=comps[+i.dataset.n].n,v=i.value.trim()||o;LG.forEach(x=>{if(x.b===o)x.b=v});comps[+i.dataset.n].n=v;saveState();course()});
+  $$('#gs [data-w]').forEach(i=>i.onchange=()=>{comps[+i.dataset.w].w=Math.max(0,Math.min(100,+i.value||0));saveState();course()});
+  $$('#gs [data-m]').forEach(s=>s.onchange=()=>{comps[+s.dataset.m].m=s.value;saveState();course()});
+  $$('#gs [data-dc]').forEach(b=>b.onclick=()=>{
+    if(comps.length<=1){toast('At least one component is required');return}
+    const idx=+b.dataset.dc,rem=comps[idx].n;
+    comps.splice(idx,1);
+    cd.logs=cd.logs.filter(x=>x.b!==rem);
+    saveState();course();toast('Deleted component "'+rem+'"');
+  });
+
+  const s0=$('#lb').value;$('#lb').innerHTML=comps.map(c=>`<option>${esc(c.n)}</option>`).join('');if(comps.some(c=>c.n===s0))$('#lb').value=s0;
+  $('#ll').innerHTML=comps.map(c=>{
+    const L=LG.map((x,i)=>[x,i]).filter(z=>z[0].b===c.n);
+    if(!L.length)return '';
+    const avg=(c.m==='total'?L.reduce((s,z)=>s+z[0].s,0)/L.reduce((s,z)=>s+z[0].o,0)*100:L.reduce((s,z)=>s+z[0].s/z[0].o*100,0)/L.length).toFixed(1);
+    return `<div style="padding:8px 0 2px;font-size:12px;font-weight:800">${esc(c.n)} · avg ${avg}%</div>`+L.map(z=>`<div class="li2" style="padding:7px 0;font-size:12px">
+      <span style="flex:1.8">${esc(z[0].t)}</span>
+      <span style="flex:1.2;color:var(--mut)">${esc(z[0].b)}</span>
+      <span style="flex:0.8"><b>${z[0].s}/${z[0].o}</b></span>
+      <span style="flex:0.8;color:var(--mut)">${esc(z[0].d||'—')}</span>
+      <span style="width:62px;display:flex;gap:4px;justify-content:flex-end">
+        <button class="btn" data-ed="${z[1]}" aria-label="Edit score" style="padding:3px 7px;font-size:11px">✎</button>
+        <button class="btn" data-x="${z[1]}" aria-label="Delete score" style="padding:3px 7px;font-size:11px">🗑</button>
+      </span>
+    </div>`).join('');
+  }).join('')||'<small>No scores logged yet.</small>';
+  $$('#ll [data-x]').forEach(b=>b.onclick=()=>{LG.splice(+b.dataset.x,1);saveState();course()});
+  $$('#ll [data-ed]').forEach(b=>b.onclick=()=>{
+    const idx=+b.dataset.ed,item=LG[idx];
+    modal(`<h2 style="font-size:18px;margin:0 0 8px">Edit score</h2>
+    <label for="es-t">Title</label><input id="es-t" value="${esc(item.t)}">
+    <div class="row"><div><label for="es-s">Score</label><input id="es-s" type="number" min="0" value="${item.s}"></div><div><label for="es-o">Items</label><input id="es-o" type="number" min="1" value="${item.o}"></div></div>
+    <label for="es-d">Date</label><input id="es-d" value="${esc(item.d||'')}" placeholder="MM-DD">
+    <div class="bar" style="justify-content:flex-end;margin:14px 0 0"><button class="btn" id="es-c">Cancel</button><button class="btn p" id="es-ok">Save</button></div>`,'400px');
+    $('#es-c').onclick=closeM;
+    $('#es-ok').onclick=()=>{
+      const s=+$('#es-s').value,o=+$('#es-o').value;
+      if(!(o>0)||s<0||s>o){toast('Invalid score or items');return}
+      item.t=$('#es-t').value.trim()||item.t;item.s=s;item.o=o;item.d=$('#es-d').value.trim();
+      saveState();closeM();course();toast('Score updated');
+    };
+  });
+
+  // Grade planner stacked bar chart (earned / weight)
+  const maxW=Math.max(40,...comps.map(c=>c.w));
+  $('#pc').innerHTML=`<div style="display:flex;align-items:flex-end;gap:14px;height:150px;padding:18px 8px 4px">
+    ${comps.map((c,i)=>{
+      const a=k.av[i],earned=a==null?0:(a*c.w/100);
+      const capH=Math.max(12,(c.w/maxW)*120);
+      const earnPct=c.w>0?Math.min(100,(earned/c.w)*100):0;
+      const lbl=c.n.length>9?c.n.slice(0,9):c.n;
+      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+        <small style="font-size:11px;font-weight:700;color:var(--mut)">${earned.toFixed(1)}/${c.w}</small>
+        <div style="width:100%;max-width:56px;height:${capH}px;background:var(--sel);border-radius:6px;position:relative;overflow:hidden">
+          <div style="position:absolute;bottom:0;left:0;right:0;height:${earnPct}%;background:var(--bar);border-radius:4px"></div>
+        </div>
+        <small style="font-size:11px;white-space:nowrap">${esc(lbl)}</small>
+      </div>`;
+    }).join('')}
+  </div>`;
+
+  const cu=k.gw?k.e/k.gw*100:null,rem=Math.max(0,100-k.gw);
+  const remComps=comps.filter((c,i)=>k.av[i]==null&&c.w>0);
+  const remLabel=remComps.length?remComps.map(c=>`${c.n} (${c.w}%)`).join(', '):'None';
+  const targetPct=cd.scale==='pct'?cd.pass:targetToPct(cd.target);
+  const needTarget=rem>0?((targetPct-k.e)/rem*100):null;
+  const needPass=rem>0?((cd.pass-k.e)/rem*100):null;
+
+  if(!remComps.length){
+    $('#gp-callout').textContent=cu!=null?`All components scored! Current average: ${cu.toFixed(1)}% (${gr(cu)}).`:'Log scores to start planning your grade.';
+  }else if(needTarget<=0){
+    $('#gp-callout').textContent=`You already secured enough points for ${Number(cd.target).toFixed(2)}!`;
+  }else if(needTarget>100){
+    $('#gp-callout').textContent=`Target ${Number(cd.target).toFixed(2)} is out of reach (best possible: ${(k.e+rem).toFixed(1)}%).`;
+  }else{
+    $('#gp-callout').textContent=`To reach ${Number(cd.target).toFixed(2)}, score at least ${needTarget.toFixed(1)}% on ${remLabel}.`;
+  }
+
+  const fmtNeed=v=>rem<=0?'All graded':v<=0?'Already reached':v>100?'Out of reach':v.toFixed(1)+'% average on the rest';
+  $('#ps').innerHTML=[
+    ['Secured so far',`${k.e.toFixed(1)} of ${k.gw} points (${cu==null?'—':cu.toFixed(1)+'% average'})`],
+    ['Still to score',remLabel],
+    ['Best possible final grade',`${(k.e+rem).toFixed(1)}% (${gr(k.e+rem)}) with 100% on the rest`],
+    [`Needed for ${Number(cd.target).toFixed(2)}`,fmtNeed(needTarget)],
+    [`Needed to pass (${cd.pass}%)`,fmtNeed(needPass)],
+    ['Minimum on each remaining component',remComps.length&&needTarget!=null&&needTarget>0&&needTarget<=100?`${remComps.map(c=>c.n).join(', ')} ≥ ${needTarget.toFixed(1)}%`:'—']
+  ].map(r=>`<div class="li2" style="padding:7px 0;font-size:12px"><small class="s">${r[0]}</small><b>${r[1]}</b></div>`).join('');
+
+  if(cu==null){$('#cg').textContent='No grade yet';$('#cg').style.color='';$('#cg').style.borderColor='';}
+  else if(cu>=cd.pass+cd.margin){$('#cg').textContent='On track';$('#cg').style.color='var(--bar)';$('#cg').style.borderColor='var(--bar)';}
+  else if(cu>=cd.pass){$('#cg').textContent='Passing';$('#cg').style.color='var(--bar)';$('#cg').style.borderColor='var(--bar)';}
+  else{$('#cg').textContent='At risk';$('#cg').style.color='var(--bad)';$('#cg').style.borderColor='var(--bad)';}
+  $('#cp').textContent=cd.computed?'Recompute grade':'Compute grade';
+  $('#reopen').style.display=cd.computed?'inline-block':'none';
+  $('#cr').textContent=cd.computed&&c0[4]?`Final grade: ${c0[4]} (computed)`:'';
+  syncCourseStatus(cur,cu,cd.pass,cd.margin);
+  saveState();
+}
+$('#gs-scale').onchange=()=>{ensureCourseData(cur).scale=$('#gs-scale').value;saveState();course()};
+$('#gs-pass').onchange=()=>{ensureCourseData(cur).pass=Math.max(50,Math.min(100,+$('#gs-pass').value||75));saveState();course()};
+$('#gs-margin').onchange=()=>{ensureCourseData(cur).margin=Math.max(0,Math.min(30,+$('#gs-margin').value||5));saveState();course()};
+$('#gp-target').onchange=()=>{ensureCourseData(cur).target=Math.max(1,Math.min(5,+$('#gp-target').value||2));saveState();course()};
+$('#gs-copy').onclick=()=>{
+  const others=C.map((c,i)=>({name:c[0],i})).filter(x=>x.i!==cur);
+  modal(`<h2 style="font-size:18px;margin:0 0 8px">Copy setup from another course</h2>
+  <small>Select a course to copy its grading components, weights, and modes.</small>
+  <select id="cs-src" style="margin-top:10px">${others.map(o=>`<option value="${o.i}">${esc(o.name)}</option>`).join('')}</select>
+  <div class="bar" style="justify-content:flex-end;margin:14px 0 0"><button class="btn" id="cs-c">Cancel</button><button class="btn p" id="cs-ok">Copy setup</button></div>`,'420px');
+  $('#cs-c').onclick=closeM;
+  $('#cs-ok').onclick=()=>{
+    const src=ensureCourseData(+$('#cs-src').value);
+    ensureCourseData(cur).comps=JSON.parse(JSON.stringify(src.comps));
+    saveState();closeM();course();toast('Grading setup copied!');
+  };
+};
+$('#la').onclick=()=>{
+  const cd=ensureCourseData(cur);
+  const t=$('#lt').value.trim(),s=+$('#ls').value,o=+$('#lo').value,rawD=$('#ld').value;
+  const d=rawD?rawD.slice(5):'';
+  if(!t||$('#ls').value===''||!(o>0)||s<0||s>o){$('#le').textContent='Enter a title, a score, and a total (score can’t exceed total).';return}
+  $('#le').textContent='';
+  cd.logs.push({t,b:$('#lb').value,s,o,d});
+  $('#lt').value=$('#ls').value=$('#lo').value='';
+  logActivity('score_logged',t,5);
+  course();toast('Score logged');
+};
+$('#ac').onclick=()=>{ensureCourseData(cur).comps.push({n:'New component',w:0,m:'avg'});course()};
+$('#cp').onclick=()=>{
+  const cd=ensureCourseData(cur);
+  const k=calc(cd);
+  if(!k.gw){
+    $('#cr').textContent='Log a score first.';
+    return;
+  }
+  const pct=k.e/k.gw*100;
+  const fg=gr(pct);
+  const wasComputed=!!cd.computed;
+  cd.computed=true;
+  C[cur][4]=fg;
+  C[cur][3]=pct>=(cd.pass||75)?'Passing':'Failing';
+  saveState();
+  crs(curFilter);
+  $('#cp').textContent='Recompute grade';
+  $('#reopen').style.display='inline-block';
+  $('#cr').textContent=`${wasComputed?'Recomputed':'Final'} grade: ${fg} (${pct.toFixed(1)}%)${k.tw!==100?' · weights total '+k.tw+'%, not 100%':''}`;
+  toast(wasComputed?'Grade recomputed and GWA updated':'Grade computed and saved to GWA');
+};
+$('#reopen').onclick=()=>{
+  const cd=ensureCourseData(cur);
+  cd.computed=false;
+  C[cur][4]='';
+  C[cur][3]='Not taken';
+  saveState();
+  crs(curFilter);
+  course();
+  toast('Course reopened for editing');
+};
+$('#courses').onclick=ev=>{const c=ev.target.closest('[data-c]');if(c){cur=+c.dataset.c;course();location.hash='course'}};
+$('#c-back').onclick=ev=>{ev.preventDefault();try{location.hash='records'}catch(e){}route('records')};
+
+// ---- Study Group ----
+let gtab='play',sub=null,qi=0,qs=0,qa=null,di=0,df=0;
+const QZ=[
+  {q:'What is the order of y″ + 3y′ + 2y = 0?',o:['1','2','3','4'],a:1},
+  {q:'The solution of dy/dx = ky is…',o:['y = kx','y = Ce^(kx)','y = k/x','y = ln(kx)'],a:1},
+  {q:'Integrating factor for y′ + P(x)y = Q(x)?',o:['e^(∫P dx)','∫Q dx','P(x)Q(x)','1/P(x)'],a:0}
+];
+const FC=[
+  ['Order of an ODE','Highest derivative present'],
+  ['Homogeneous equation','Right-hand side is zero'],
+  ['Integrating factor','e^(∫P(x)dx) for y′ + P(x)y = Q(x)'],
+  ['Separable equation','Write as f(y)dy = g(x)dx']
+];
+const MT=state.materials;
+const MEM=[['Alex',820],['You',760],['Sam',640],['Rain Jerez',590],['Ashly Sd',510]];
+const DK=state.decks;
+const rate=t=>Math.max(25,100-25*Math.max(0,t-2));
+let play=null,cards=FC;
+
+// Live Now Join buttons
+$$('[data-live]').forEach(btn=>btn.onclick=()=>{
+  if(btn.dataset.live==='0') openQuizModal('Live · Discrete Math Quiz',QZ);
+  else openDeckModal('Live · DSA Flashcards',FC);
+});
+
+function gp(){
+  clr();const el=$('#gp');
+  if(gtab==='play'){
+    if(sub==='quiz'||sub==='deck')return list(sub);
+    if(sub==='run')return quiz();
+    if(sub==='fc')return deck();
+    el.innerHTML=`<div class="g c2"><button class="box" data-s="quiz" style="background:#4b3b9c;color:#fff;text-align:left;cursor:pointer;border-color:#4b3b9c"><b>Quizzes</b><br><small style="color:#e0e0ff">Solo or challenge a friend</small></button><button class="box" data-s="deck" style="background:#c46f23;color:#fff;text-align:left;cursor:pointer;border-color:#c46f23"><b>Flashcards</b><br><small style="color:#ffe9d0">Tap to flip, review together</small></button></div><div class="lv" style="margin-top:12px">Pick one to start playing.</div>`;
+    $$('#gp [data-s]').forEach(b=>b.onclick=()=>{sub=b.dataset.s;gp()});
+  } else if(gtab==='mat'){
+    el.innerHTML=`<div class="box" style="border-style:dashed;text-align:center;margin-bottom:10px"><small>Drop a PDF, DOCX or PPTX, or</small><br><label class="btn" style="display:inline-block;margin-top:6px;cursor:pointer">Choose a file<input type="file" id="fu" hidden></label></div>`+MT.map((m,i)=>`<div class="li2"><span class="s"><b>${esc(m.n)}</b><br><small>${m.s}</small></span><button class="btn" data-sh="${i}">${m.p?'Private':'Shared'}</button><button class="btn" data-r="${i}" ${m.s==='Ready to review'?'':'disabled'}>Review</button></div>`).join('');
+    $$('#gp [data-sh]').forEach(b=>b.onclick=()=>{MT[+b.dataset.sh].p^=1;saveState();gp()});
+    $$('#gp [data-r]').forEach(b=>b.onclick=()=>{gtab='play';sub='fc';cards=FC;di=df=0;tabs();gp()});
+    $('#fu').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const m={n:f.name,s:'Generating cards…',p:1};MT.unshift(m);saveState();gp();setTimeout(()=>{m.s='Ready to review';saveState();if(gtab==='mat')gp()},1500)};
+  } else if(gtab==='lb'){
+    el.innerHTML=[...MEM].sort((a,b)=>b[1]-a[1]).map((m,i)=>`<div class="li2"><b style="width:24px">${i+1}</b><span class="s">${m[0]}<div class="xp" style="margin-top:4px"><i style="width:${m[1]/9}%"></i></div></span><b>${m[1]} XP</b></div>`).join('');
+  } else {
+    el.innerHTML=MEM.map(m=>`<div class="li2"><span>${m[0]==='You'||m[1]>600?'🟢':'⚪'}</span><span class="s">${m[0]}</span><button class="btn" style="padding:4px 12px" data-ch="${esc(m[0])}">Challenge</button></div>`).join('');
+    $$('#gp [data-ch]').forEach(b=>b.onclick=()=>toast('Challenged '+b.dataset.ch+' to a quiz!'));
+  }
+}
+
+function list(kind){
+  const el=$('#gp'),L=DK[kind],qz=kind==='quiz';
+  el.innerHTML=`<button class="btn" id="lb2">← ${esc($('#gdt').textContent||'Course')}</button><div class="bar" style="margin-top:12px"><div><h2 style="margin:0;font-size:20px">${qz?'Quizzes':'Flashcards'}</h2><small>Choose a deck. EXP drops the more you replay the same deck.</small></div><i></i><button class="btn p" id="lc">+ Create</button></div>`+L.map((d,i)=>`<div class="li2"><span class="s"><b>${esc(d.n)}</b><br><small>${esc(d.s)} · ${qz?d.q.length+' questions':d.c.length+' cards'}</small></span><span class="tag">Taken ${d.taken>=2?'2+':d.taken+'×'}</span><span class="tag" style="color:var(--bar)">EXP ${rate(d.taken)}%</span><button class="btn p" data-pl="${i}">Play</button></div>`).join('');
+  $('#lb2').onclick=()=>{sub=null;gp()};
+  $('#lc').onclick=()=>createM(kind);
+  $$('#gp [data-pl]').forEach(b=>b.onclick=()=>qz?setupM(+b.dataset.pl):(cards=DK.deck[+b.dataset.pl].c,DK.deck[+b.dataset.pl].taken++,saveState(),di=df=0,sub='fc',deck()));
+}
+
+function setupM(i){
+  const d=DK.quiz[i];let mode='multi',dd=d.df==null?1:d.df;const M=[['Easy ×1',1],['Medium ×1.5',1.5],['Hard ×2',2]];
+  const r=()=>{
+    modal(`<h2 style="font-size:20px;margin:0">${esc(d.n)}</h2><small>Choose how to play</small><div class="bar" style="margin:12px 0"><button class="btn ${mode==='solo'?'p':''}" data-m2="solo">Solo</button><button class="btn ${mode==='multi'?'p':''}" data-m2="multi">Multiplayer</button></div><b style="font-size:12px">Difficulty</b><div class="bar" style="margin:8px 0">${M.map((m,j)=>`<button class="btn ${j===dd?'p':''}" data-d2="${j}">${m[0]}</button>`).join('')}</div><small>Taken ${d.taken}× · EXP rate ${rate(d.taken)}% · ${d.tm||15}s per question</small><div class="bar" style="justify-content:flex-end;margin:14px 0 0"><button class="btn" id="mc1">Cancel</button><button class="btn p" id="mc2">${mode==='solo'?'Start':'Create room'}</button></div>`);
+    $$('[data-m2]').forEach(b=>b.onclick=()=>{mode=b.dataset.m2;r()});
+    $$('[data-d2]').forEach(b=>b.onclick=()=>{dd=+b.dataset.d2;r()});
+    $('#mc1').onclick=closeM;
+    $('#mc2').onclick=()=>{closeM();play={d,mult:M[dd][1],mode};qi=qs=0;qa=null;sub='run';room()};
+  };
+  r();
+}
+
+function room(){
+  const el=$('#gp');if(play.mode==='solo')return quiz();
+  const code=Math.random().toString(36).slice(2,6).toUpperCase();
+  el.innerHTML=`<div class="box" style="text-align:center"><small>Room code</small><div style="font-size:34px;font-weight:800;letter-spacing:4px">${code}</div><p class="sub">Waiting for classmates… 1/8 joined</p><button class="btn p" id="rs">Start now</button> <button class="btn" id="rc">Cancel</button></div>`;
+  $('#rs').onclick=quiz;$('#rc').onclick=()=>{sub='quiz';gp()};
+}
+
+function quiz(){
+  clr();const el=$('#gp'),d=play.d,q=d.q[qi];
+  if(!q){
+    d.taken++;saveState();
+    const rt=rate(d.taken-1),xp=Math.round(qs*20*play.mult*rt/100);
+    logActivity('quiz_done',d.n,xp);
+    el.innerHTML=`<div class="box"><h2>Quiz complete</h2><p>You scored <b>${qs}/${d.q.length}</b> · +${xp} XP (×${play.mult}, EXP rate ${rt}%)</p><button class="btn p" id="qr">Play again</button> <button class="btn" id="qx">Back to decks</button></div>`;
+    $('#qr').onclick=()=>{qi=qs=0;qa=null;quiz()};$('#qx').onclick=()=>{sub='quiz';gp()};
+    return;
+  }
+  const idq=q.t==='id',body=idq?(qa===null?`<input id="ia" placeholder="Type your answer" aria-label="Answer"><button class="btn p" id="ib" style="margin-top:8px">Check</button>`:`<p><b>${qa===1?'✓ Correct':'✗ Answer: '+esc(q.ans)}</b></p>`):q.o.map((o,i)=>`<button class="btn w ${qa!==null?(i===q.a?'ok':i===qa?'no':''):''}" data-o="${i}" style="margin-bottom:8px;text-align:left">${esc(o)}</button>`).join('');
+  el.innerHTML=`<div class="box"><div class="bar"><small>Question ${qi+1} of ${d.q.length}</small><i></i><b id="tl">${d.tm||15}s</b></div><h2 style="margin-top:6px">${esc(q.q)}</h2>${body}${qa!==null&&q.x?`<small>${esc(q.x)}</small><br>`:''}${qa!==null?'<button class="btn p" id="qn" style="margin-top:8px">Next</button>':''}</div>`;
+  if(qa===null){let tl=d.tm||15;qt=setInterval(()=>{tl--;if($('#tl'))$('#tl').textContent=tl+'s';if(tl<=0){qa=-1;quiz()}},1000)}
+  $$('#gp [data-o]').forEach(b=>b.onclick=()=>{if(qa!==null)return;qa=+b.dataset.o;if(qa===q.a)qs++;quiz()});
+  if($('#ib'))$('#ib').onclick=()=>{const ok=$('#ia').value.trim().toLowerCase()===String(q.ans).toLowerCase();qa=ok?1:0;if(ok)qs++;quiz()};
+  if(qa!==null)$('#qn').onclick=()=>{qi++;qa=null;quiz()};
+}
+
+function deck(){
+  const el=$('#gp'),c=cards[di];
+  el.innerHTML=`<div class="box" style="text-align:center"><small>Card ${di+1} of ${cards.length} · tap to flip</small><button class="box" id="fc" style="width:100%;min-height:120px;margin:10px 0;cursor:pointer;font-weight:800;font-size:16px;color:var(--ink)">${esc(df?c[1]:c[0])}</button><div class="bar" style="justify-content:center"><button class="btn" id="fp" ${di?'':'disabled'}>← Prev</button><button class="btn" id="fn" ${di<cards.length-1?'':'disabled'}>Next →</button><button class="btn" id="fx">Done</button></div></div>`;
+  $('#fc').onclick=()=>{df^=1;deck()};$('#fp').onclick=()=>{di--;df=0;deck()};$('#fn').onclick=()=>{di++;df=0;deck()};$('#fx').onclick=()=>{sub='deck';gp()};
+}
+
+const SUG=['Ashly Sd','clauie lagumbay','Rain Jerez','Michael Apale','kin abella'];
+const ADDED=new Set(state.addedFriends||[]);
+function addf(){
+  modal(`<h2 style="font-size:20px;margin:0 0 10px">Add friend</h2><input id="fs2" placeholder="Search by name or username" aria-label="Search"><small style="display:block;margin:12px 0 4px">Suggested from your sections</small><div id="fl"></div><div style="text-align:right;margin-top:10px"><button class="btn" id="fx2">Close</button></div>`);
+  const r=()=>{
+    const q=$('#fs2').value.toLowerCase();
+    $('#fl').innerHTML=SUG.filter(s=>s.toLowerCase().includes(q)).map(s=>`<div class="li2"><div class="badge" style="width:32px;height:32px;font-size:13px">🙂</div><span class="s"><b>${esc(s)}</b><br><small>Second year · Polytechnic Univ.</small></span><button class="btn" data-fa="${esc(s)}" ${ADDED.has(s)?'disabled':''}>${ADDED.has(s)?'Added':'Add'}</button></div>`).join('')||'<small>No matches.</small>';
+    $$('#fl [data-fa]').forEach(b=>b.onclick=()=>{ADDED.add(b.dataset.fa);state.addedFriends=[...ADDED];CH.push({n:b.dataset.fa,u:0,m:[]});saveState();chl();r()});
+  };
+  $('#fs2').oninput=r;r();$('#fx2').onclick=closeM;
+}
+
+function createM(kind){
+  modal(`<div class="bar"><button class="btn" id="cb2" aria-label="Back">←</button><h2 style="margin:0;font-size:20px">Create</h2></div>
+  <label class="box" style="display:block;border-style:dashed;text-align:center;cursor:pointer;margin:14px 0;padding:24px 16px">
+    <span style="font-weight:700">⬆ Drop a PDF or PPT here, or choose a file</span><br>
+    <small id="cf">Scanned PDFs are read automatically with text recognition.</small>
+    <input type="file" id="cfi" hidden>
+  </label>
+  <div class="row" style="margin-top:16px">
+    <button class="btn" id="ca">Automatic</button>
+    <button class="btn" id="cm">Manual</button>
+  </div>
+  <p id="ce" style="color:var(--bad);font-size:12px;margin:8px 0 0"></p>`,'560px');
+  let f=null;
+  $('#cb2').onclick=closeM;
+  $('#cfi').onchange=ev=>{f=ev.target.files[0];if(f)$('#cf').textContent='Selected: '+f.name};
+  $('#cm').onclick=()=>builder(kind);
+  $('#ca').onclick=()=>{
+    if(!f){$('#ce').textContent='Choose a file first, then press Automatic.';return}
+    $('#ca').textContent='Reading…';$('#ca').disabled=true;
+    setTimeout(()=>{
+      const nm=f.name.replace(/\.[^.]+$/,'');
+      if(kind==='quiz')DK.quiz.push({n:nm,s:'Auto deck',q:QZ.slice(0,3),taken:0,tm:15,df:1});
+      else DK.deck.push({n:nm,s:'Auto deck',c:FC.slice(0,3),taken:0});
+      saveState();closeM();sub=kind;gp();toast('Generated '+nm);
+    },1100);
+  };
+}
+
+let B=null;
+const nq=()=>({q:'',t:'mc',o:['','','',''],ok:-1,x:''});
+const nc=()=>({f:'',b:'',h:'',tg:'',rev:false});
+const rd=(x,k)=>{
+  if(k!=='quiz')return !!(x.f.trim()&&x.b.trim());
+  if(!x.q.trim())return false;
+  if(x.t==='mc')return x.o.filter(o=>o.trim()).length>=2&&x.ok>=0&&!!(x.o[x.ok]||'').trim();
+  if(x.t==='tf')return x.ok>=0;
+  return !!x.o[0].trim();
+};
+function builder(kind){
+  B={k:kind,name:'',vis:'Private',df:1,tm:15,sh:true,qs:[nq(),nq(),nq()],cs:[nc(),nc(),nc()],i:0,pv:false};
+  bd();
+}
+function bstat(){
+  if(!$('#bs'))return;
+  const L=B.k==='quiz'?B.qs:B.cs,n=L.filter(z=>rd(z,B.k)).length;
+  $('#bs').textContent=`${n} of ${L.length} ready · Draft saved`;
+  $('#bd2').disabled=!(B.name.trim()&&n===L.length);
+  $$('#bdy [data-qi]').forEach((b,i)=>{b.lastChild.style.color=rd(L[i],B.k)?'#2e9e4f':'#d33'});
+}
+function bd(){
+  const k=B.k,L=k==='quiz'?B.qs:B.cs,x=L[B.i],W=k==='quiz'?'Question':'Card';
+  const TA='width:100%;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card);color:var(--ink);font:inherit;resize:vertical';
+  const LC=['#d33','#2f6bd9','#c9a000','#2e9e4f','#7a3b6b','#555'];
+  const DFL=['Easy','Medium','Hard'];
+
+  const side=L.map((z,i)=>{
+    const lbl=k==='quiz'?`Question ${i+1}`:(z.f.trim()||'Untitled card');
+    return `<button class="btn w ${i===B.i?'p':''}" data-qi="${i}" style="margin-bottom:6px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i+1}&nbsp;&nbsp;${esc(lbl)}</span><span style="flex:none;color:${rd(z,k)?'#2e9e4f':'#d33'}">●</span></button>`;
+  }).join('')
+  +`<button class="btn w" id="qa2">+ Add ${W.toLowerCase()}</button>`
+  +(k==='deck'?`<button class="btn w" id="qadd" style="margin-top:6px">✨ Quick add (paste many)</button>`:'');
+
+  let ed='';
+  if(k==='deck'){
+    if(B.pv){
+      ed=`<div style="background:var(--sel);border-radius:16px;padding:24px;text-align:center">
+        <small>${DFL[B.df]} · Card ${B.i+1}</small>
+        <div style="font-size:20px;font-weight:800;margin:14px 0">${esc(x.f)||'(Empty front)'}</div>
+        <div style="border-top:1px dashed var(--line);padding-top:12px;color:var(--mut)">${esc(x.b)||'(Empty back)'}</div>
+        ${x.h?`<small style="display:block;margin-top:8px">Hint: ${esc(x.h)}</small>`:''}
+      </div>`;
+    }else{
+      ed=`<label style="margin-top:0">Front (term or question)</label>
+      <textarea id="cf1" rows="3" style="${TA}" placeholder="e.g. Integrating factor">${esc(x.f)}</textarea>
+      <label>Back (answer or definition)</label>
+      <textarea id="cf2" rows="3" style="${TA}" placeholder="e.g. A multiplier that makes a first-order ODE exact">${esc(x.b)}</textarea>
+      <div class="row" style="margin-top:8px">
+        <div><label style="margin-top:4px">Hint (optional)</label><input id="cfh" value="${esc(x.h||'')}" placeholder="Think of what you multiply by"></div>
+        <div><label style="margin-top:4px">Tags (optional)</label><input id="cft" value="${esc(x.tg||'')}" placeholder="chapter 2, formulas"></div>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:600;margin-top:10px"><input type="checkbox" id="cfr" ${x.rev?'checked':''}> Also create a reverse card (back to front)</label>`;
+    }
+  }else if(B.pv){
+    const opts=x.t==='id'
+      ?`<div style="background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;font-weight:700">Answer: ${esc(x.o[0])||'—'}</div>`
+      :`<div class="g c2">${(x.t==='tf'?['True','False']:x.o).map((o,j)=>`<div style="background:${LC[j]};color:#fff;border-radius:12px;padding:14px 16px;font-weight:800;text-align:center">${esc(o)||('Answer '+(j+1))}</div>`).join('')}</div>`;
+    ed=`<div style="background:var(--sel);border-radius:16px;padding:24px;text-align:center">
+      <small>${DFL[B.df].toLowerCase()} · ${B.tm}s</small>
+      <h2 style="font-size:20px;margin:8px 0 18px">${esc(x.q)||('Question '+(B.i+1))}</h2>
+      ${opts}
+    </div>`;
+  }else{
+    const rows=x.t==='id'
+      ?`<div class="row" style="margin-bottom:6px"><input data-oi="0" value="${esc(x.o[0])}" placeholder="Correct answer" aria-label="Correct answer"></div>`
+      :(x.t==='tf'?['True','False']:x.o).map((o,j)=>`<div class="row" style="margin-bottom:6px;align-items:center">
+        <span style="flex:none;width:28px;height:28px;border-radius:7px;background:${LC[j]};color:#fff;display:grid;place-items:center;font-weight:800">${String.fromCharCode(65+j)}</span>
+        ${x.t==='tf'?`<b style="flex:1">${o}</b>`:`<input data-oi="${j}" value="${esc(o)}" placeholder="Answer ${j+1}" aria-label="Answer ${j+1}">`}
+        <button class="btn" data-ok="${j}" aria-label="Mark correct" style="flex:none;padding:3px 10px;${x.ok===j?'background:#2e9e4f;color:#fff;border-color:#2e9e4f':''}">${x.ok===j?'✓':'○'}</button>
+        ${x.t==='mc'&&x.o.length>2?`<button class="btn" data-od="${j}" aria-label="Remove" style="flex:none;padding:3px 10px">×</button>`:''}
+      </div>`).join('');
+    ed=`<small style="display:block;font-weight:800;margin-bottom:6px">Question type</small>
+    <div class="seg" style="display:inline-flex;margin-bottom:10px">${[['mc','Multiple choice'],['tf','True / False'],['id','Identification']].map(t=>`<button data-qt="${t[0]}" class="${x.t===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+    <textarea id="qq" rows="4" style="${TA}" placeholder="Type your question here" aria-label="Question">${esc(x.q)}</textarea>
+    <small style="display:block;margin:10px 0 6px;font-weight:800">${x.t==='id'?'Correct answer':'Answer options · tap the circle to mark the correct one'}</small>
+    ${rows}
+    ${x.t==='mc'&&x.o.length<6?'<button class="btn" id="ao" style="margin-top:4px">+ Add option</button>':''}
+    <small style="display:block;margin:12px 0 6px;font-weight:800">Explanation (optional, shown after answering)</small>
+    <textarea id="qx2" rows="2" style="${TA}" placeholder="Type your message here" aria-label="Explanation">${esc(x.x)}</textarea>`;
+  }
+
+  modal(`<div id="bdy">
+    <div class="bar">
+      <button class="btn" id="bb" aria-label="Back">←</button>
+      <h2 style="margin:0;font-size:20px">Create manually</h2>
+      <div class="seg" style="display:inline-flex">${[['quiz','Quiz'],['deck','Flashcards']].map(t=>`<button data-bk="${t[0]}" class="${k===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>
+      <i></i>
+      <button class="btn" id="bx" aria-label="Close">×</button>
+    </div>
+    <div class="row" style="margin:10px 0;align-items:flex-end;flex-wrap:wrap">
+      <div style="flex:2;min-width:160px"><small>Deck name</small><input id="dn" value="${esc(B.name)}" placeholder="Name your deck"></div>
+      <div style="flex:none"><small>Visibility</small><div class="bar" style="margin:4px 0 0">${['Private','Share with section'].map(v=>`<button class="btn ${B.vis===v?'p':''}" data-vi="${v}">${v}</button>`).join('')}</div></div>
+      <div style="flex:none"><small>Default difficulty</small><div class="bar" style="margin:4px 0 0">${DFL.map((v,j)=>`<button class="btn ${B.df===j?'p':''}" data-bf="${j}">${v}</button>`).join('')}</div></div>
+      ${k==='quiz'?`<div style="flex:none;width:105px"><small>Time / question</small><input id="tq" type="number" min="5" value="${B.tm}" aria-label="Time per question"></div>`:''}
+      <label style="display:flex;gap:6px;align-items:center;margin:0 0 6px;font-weight:600;flex:none"><input type="checkbox" id="sh" ${B.sh?'checked':''}> Shuffle ${k==='quiz'?'questions and options':'cards'}</label>
+    </div>
+    <div class="g" style="grid-template-columns:200px 1fr">
+      <div>${side}</div>
+      <div class="box">
+        <div class="bar">
+          <button class="btn ${B.pv?'':'p'}" id="ed">Edit</button>
+          <button class="btn ${B.pv?'p':''}" id="pv">Preview</button>
+          <i></i>
+          <button class="btn" id="mu" aria-label="Move up" style="padding:4px 10px">▲</button>
+          <button class="btn" id="md2" aria-label="Move down" style="padding:4px 10px">▼</button>
+          <button class="btn" id="du">Duplicate</button>
+          <button class="btn" id="de">Delete</button>
+        </div>
+        ${ed}
+      </div>
+    </div>
+    <div class="bar" style="margin:12px 0 0">
+      <small id="bs"></small>
+      <i></i>
+      <small>Tip: Ctrl+Enter adds the next ${W.toLowerCase()}</small>
+      <button class="btn" id="bc">Cancel</button>
+      <button class="btn p" id="bd2">Create deck</button>
+    </div>
+  </div>`,'940px');
+
+  $('#bb').onclick=()=>createM(k);
+  $('#bx').onclick=$('#bc').onclick=closeM;
+  $$('[data-bk]').forEach(b=>b.onclick=()=>{B.k=b.dataset.bk;B.i=0;B.pv=false;bd()});
+  $$('[data-vi]').forEach(b=>b.onclick=()=>{B.vis=b.dataset.vi;bd()});
+  $$('[data-bf]').forEach(b=>b.onclick=()=>{B.df=+b.dataset.bf;bd()});
+  $('#dn').oninput=ev=>{B.name=ev.target.value;bstat()};
+  if($('#tq'))$('#tq').onchange=ev=>{B.tm=Math.max(5,+ev.target.value||15)};
+  $('#sh').onchange=ev=>{B.sh=ev.target.checked};
+  $$('[data-qi]').forEach(b=>b.onclick=()=>{B.i=+b.dataset.qi;B.pv=false;bd()});
+  $('#qa2').onclick=()=>{L.push(k==='quiz'?nq():nc());B.i=L.length-1;B.pv=false;bd()};
+  if($('#qadd'))$('#qadd').onclick=()=>{
+    modal(`<h2 style="font-size:18px;margin:0 0 6px">Quick add flashcards</h2>
+    <small>Paste one card per line using <b>Term - Definition</b>.</small>
+    <textarea id="qa-txt" rows="6" style="width:100%;margin-top:8px;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)" placeholder="Homogeneous ODE - Right-hand side is zero\nLinear ODE - Linear in y and its derivatives"></textarea>
+    <div class="bar" style="justify-content:flex-end;margin:12px 0 0"><button class="btn" id="qa-c">Cancel</button><button class="btn p" id="qa-go">Add cards</button></div>`,'480px');
+    $('#qa-c').onclick=bd;
+    $('#qa-go').onclick=()=>{
+      const lines=$('#qa-txt').value.split('\n').map(s=>s.trim()).filter(Boolean);
+      lines.forEach(ln=>{const p=ln.split(/\s*[-:|]\s*/);if(p.length>=2)B.cs.push({f:p[0],b:p.slice(1).join(' - '),h:'',tg:'',rev:false})});
+      bd();
+    };
+  };
+  $('#ed').onclick=()=>{B.pv=false;bd()};
+  $('#pv').onclick=()=>{B.pv=true;bd()};
+  $('#mu').onclick=()=>{if(B.i>0){[L[B.i-1],L[B.i]]=[L[B.i],L[B.i-1]];B.i--;bd()}};
+  $('#md2').onclick=()=>{if(B.i<L.length-1){[L[B.i+1],L[B.i]]=[L[B.i],L[B.i+1]];B.i++;bd()}};
+  $('#du').onclick=()=>{L.splice(B.i+1,0,JSON.parse(JSON.stringify(x)));B.i++;bd()};
+  $('#de').onclick=()=>{if(L.length>1){L.splice(B.i,1);B.i=Math.min(B.i,L.length-1);bd()}};
+
+  if(k==='deck'&&!B.pv){
+    $('#cf1').oninput=ev=>{x.f=ev.target.value;bstat()};
+    $('#cf2').oninput=ev=>{x.b=ev.target.value;bstat()};
+    if($('#cfh'))$('#cfh').oninput=ev=>{x.h=ev.target.value};
+    if($('#cft'))$('#cft').oninput=ev=>{x.tg=ev.target.value};
+    if($('#cfr'))$('#cfr').onchange=ev=>{x.rev=ev.target.checked};
+  }else if(k==='quiz'&&!B.pv){
+    $$('[data-qt]').forEach(b=>b.onclick=()=>{const t=b.dataset.qt;x.t=t;x.ok=-1;x.o=t==='mc'?['','','','']:t==='tf'?['True','False']:[''];bd()});
+    $('#qq').oninput=ev=>{x.q=ev.target.value;bstat()};
+    $('#qx2').oninput=ev=>{x.x=ev.target.value};
+    $$('[data-oi]').forEach(i=>i.oninput=()=>{x.o[+i.dataset.oi]=i.value;bstat()});
+    $$('[data-ok]').forEach(b=>b.onclick=()=>{x.ok=+b.dataset.ok;bd()});
+    $$('[data-od]').forEach(b=>b.onclick=()=>{const j=+b.dataset.od;x.o.splice(j,1);x.ok=x.ok===j?-1:x.ok>j?x.ok-1:x.ok;bd()});
+    if($('#ao'))$('#ao').onclick=()=>{x.o.push('');bd()};
+  }
+
+  $('#bd2').onclick=()=>{
+    if(k==='quiz'){
+      const q=B.qs.map(z=>{
+        if(z.t==='id')return{q:z.q,t:'id',ans:z.o[0],x:z.x};
+        if(z.t==='tf')return{q:z.q,o:['True','False'],a:z.ok,x:z.x};
+        const o=z.o.map((t,i)=>[t,i]).filter(a=>a[0].trim());
+        return{q:z.q,o:o.map(a=>a[0]),a:o.findIndex(a=>a[1]===z.ok),x:z.x};
+      });
+      DK.quiz.push({n:B.name.trim(),s:B.vis==='Private'?'Private deck':'Section deck',q,taken:0,tm:B.tm,df:B.df});
+    }else{
+      const c=[];
+      B.cs.forEach(card=>{c.push([card.f,card.b]);if(card.rev)c.push([card.b,card.f])});
+      DK.deck.push({n:B.name.trim(),s:B.vis==='Private'?'Private deck':'Section deck',c,taken:0});
+    }
+    saveState();closeM();gtab='play';sub=k;tabs();gp();toast('Created deck "'+B.name.trim()+'"');
+  };
+  bstat();
+}
+
+const tabs=()=>$$('#gt button').forEach(x=>x.classList.toggle('on',x.dataset.t===gtab));
+$$('#gt button').forEach(b=>b.onclick=()=>{gtab=b.dataset.t;sub=null;tabs();gp()});
+$('#gc').onclick=ev=>{const c=ev.target.closest('[data-g]');if(!c)return;$('#gdt').textContent=C[+c.dataset.g][0];gtab='play';sub=null;tabs();$('#gl').style.display='none';$('#gd').style.display='block';gp()};
+$('#gb').onclick=()=>{$('#gd').style.display='none';$('#gl').style.display='block'};
+
+// ---- Chats (Messenger-style with Group Chat, Theme, Nickname, Members, Media, Files, Links, Pinned & Delete) ----
+const CH=state.chats;
+const CH_THEMES=[
+  '#e53935','#fdd835','#4dd0e1','#66bb6a','#ab47bc','#1e88e5','#fb8c00',
+  '#8d5555','#9e9d5b','#4f7c82','#5c7c63','#7a587e','#4b6587','#8c6d46'
+];
+const bub=(m,col,isGroup)=>{
+  const isMe=m[0]==='me';
+  const sender=(isGroup&&!isMe&&m[0]!=='t')?`<small style="display:block;font-size:10px;font-weight:800;opacity:.75;margin-bottom:2px">${esc(m[0])}</small>`:'';
+  return `<div class="bub ${isMe?'mine':''}" ${isMe&&col?`style="background:${col}"`:''}>${sender}${esc(m[1])}</div>`;
+};
+function ensureGroupProps(c){
+  if(c.n==='Homies'&&!c.isGroup){c.isGroup=true;c.av='👥';}
+  if(c.isGroup&&!Array.isArray(c.members)){c.members=['You','Percy Jackson','Ashly Sd','Rain Jerez'];}
+}
+function chl(){
+  $('#cli').innerHTML=CH.map((c,i)=>{
+    ensureGroupProps(c);
+    const display=c.nick||c.n;
+    const av=c.av||(c.isGroup?'👥':(c.n==='Peter Parker'?'🐰':'🙂'));
+    const last=c.m.length?c.m[c.m.length-1]:null;
+    const preview=last?(c.isGroup&&last[0]!=='me'&&last[0]!=='t'?`${last[0]}: ${last[1]}`:last[1]):'Say hi 👋';
+    return `<div class="li2" data-h="${i}" style="cursor:pointer"><div class="badge" style="width:34px;height:34px;font-size:15px">${av}</div><span class="s"><b>${esc(display)}</b><br><small>${esc(preview)}</small></span>${c.u?`<span class="live">${c.u}</span>`:''}</div>`;
+  }).join('')||'<small>No chats yet. Add a friend or create a group!</small>';
+  $$('#cli [data-h]').forEach(r=>r.onclick=()=>thread(+r.dataset.h));
+}
+function thread(i){
+  const c=CH[i],t=$('#ct');
+  if(!c)return;
+  ensureGroupProps(c);
+  c.u=0;
+  if(!c.theme)c.theme='#4b3b9c';
+  saveState();
+  $('#cl').style.display='none';
+  t.style.display='block';
+  const display=c.nick||c.n;
+  const av=c.av||(c.isGroup?'👥':(c.n==='Peter Parker'?'🐰':'🙂'));
+  const subTxt=c.isGroup?`${c.members.length} members · Tap for group info`:'Tap for chat info';
+  t.innerHTML=`<div class="bar" style="margin-bottom:6px">
+    <button class="btn" id="tb" aria-label="Back to chats" style="padding:4px 10px">←</button>
+    <button type="button" id="t-info" style="flex:1;display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 4px;cursor:pointer;text-align:left;min-width:0">
+      <div class="badge" style="width:30px;height:30px;font-size:14px;flex:none">${av}</div>
+      <div style="overflow:hidden"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(display)}</b><small style="display:block;font-size:10px">${subTxt}</small></div>
+    </button>
+    <button class="btn" id="t-info2" aria-label="Chat info" style="padding:4px 10px">ⓘ</button>
+  </div>
+  <div class="th" id="tm">${c.m.map(m=>bub(m,c.theme,c.isGroup)).join('')}</div>
+  <div class="row" style="margin-top:8px"><input id="ti" placeholder="${c.isGroup?'Message group':'Message'}" aria-label="Message"><button class="btn p" id="ts" style="flex:none;background:${c.theme};border-color:${c.theme};color:#fff">Send</button></div>`;
+  const tm=$('#tm');tm.scrollTop=tm.scrollHeight;
+  $('#tb').onclick=()=>{t.style.display='none';$('#cl').style.display='block';chl()};
+  $('#t-info').onclick=$('#t-info2').onclick=()=>chatInfo(i);
+  const send=()=>{
+    const v=$('#ti').value.trim();if(!v)return;
+    c.m.push(['me',v]);saveState();$('#ti').value='';
+    tm.insertAdjacentHTML('beforeend',bub(['me',v],c.theme,c.isGroup));tm.scrollTop=tm.scrollHeight;
+    setTimeout(()=>{
+      const others=c.isGroup?c.members.filter(x=>x!=='You'):[];
+      const sender=c.isGroup?(others.length?others[Math.floor(Math.random()*others.length)]:'Percy Jackson'):'t';
+      const replies=c.isGroup?['nice one! 🔥','g review later?','sending my notes here','count me in!','lol same']:['nice one! 🔥','rematch tomorrow?','sending you my notes','lol ok','gg'];
+      const r=replies[Math.floor(Math.random()*replies.length)];
+      c.m.push([sender,r]);saveState();
+      if($('#tm')===tm){tm.insertAdjacentHTML('beforeend',bub([sender,r],c.theme,c.isGroup));tm.scrollTop=tm.scrollHeight}
+    },800);
+  };
+  $('#ts').onclick=send;
+  $('#ti').onkeydown=ev=>{if(ev.key==='Enter')send()};
+}
+function chatInfo(i){
+  const c=CH[i],t=$('#ct');
+  if(!c)return;
+  ensureGroupProps(c);
+  if(!c.theme)c.theme='#4b3b9c';
+  const av=c.av||(c.isGroup?'👥':(c.n==='Peter Parker'?'🐰':'🙂'));
+  const display=c.nick||c.n;
+  const links=c.m.map(m=>m[1]).filter(x=>/https?:\/\//i.test(x));
+  const pinned=c.pinned||[];
+  const memberSection=c.isGroup?`
+  <div class="ci-sec">
+    <button type="button" class="ci-btn" data-acc="members"><span>Members (${c.members.length})</span><span>›</span></button>
+    <div class="ci-body" id="acc-members" style="display:block">
+      ${c.members.map((m,mi)=>`<div class="li2" style="padding:6px 0"><div class="badge" style="width:26px;height:26px;font-size:12px">🙂</div><span class="s"><b>${esc(m)}</b></span>${m==='You'?'<small>You</small>':`<button type="button" class="btn" data-rmm="${mi}" style="padding:2px 8px;font-size:11px">×</button>`}</div>`).join('')}
+      <div class="row" style="margin-top:8px"><input id="ci-addm-in" placeholder="Add member name"><button type="button" class="btn p" id="ci-addm-btn" style="flex:none;padding:6px 12px">Add</button></div>
+    </div>
+  </div>`:'';
+
+  t.innerHTML=`<div class="bar" style="margin-bottom:4px"><button class="btn" id="ci-back" aria-label="Back to conversation" style="padding:4px 10px">←</button><h2 style="margin:0;font-size:15px">${c.isGroup?'Group Info':'Chats'}</h2></div>
+  <div class="ci-head">
+    <div class="ci-av">${av}</div>
+    <b style="font-size:17px;display:block">${esc(display)}</b>
+    <small>${c.isGroup?`${c.members.length} members`:(c.nick?esc(c.n):'Active now')}</small>
+  </div>
+  <div class="ci-sec">
+    <b style="font-size:13px">Theme</b>
+    <div class="ci-grid">${CH_THEMES.map(col=>`<button type="button" class="ci-sw ${c.theme===col?'on':''}" data-cth="${col}" style="background:${col}" aria-label="Theme ${col}"></button>`).join('')}</div>
+  </div>
+  <div class="ci-sec">
+    <button type="button" class="ci-btn" id="ci-nick"><span>${c.isGroup?'Group name':'Nickname'}</span><span>›</span></button>
+    <div id="ci-nick-box" class="ci-body" style="display:none">
+      <div class="row"><input id="ci-nick-in" value="${esc(c.isGroup?c.n:(c.nick||''))}" placeholder="${c.isGroup?'Enter group name':'Set nickname'}"><button class="btn p" id="ci-nick-save" style="flex:none;padding:6px 12px">Save</button></div>
+    </div>
+  </div>
+  ${memberSection}
+  <div class="ci-sec">
+    <button type="button" class="ci-btn" data-acc="media"><span>Media</span><span>›</span></button>
+    <div class="ci-body" id="acc-media" style="display:none">No shared media yet.</div>
+  </div>
+  <div class="ci-sec">
+    <button type="button" class="ci-btn" data-acc="file"><span>File</span><span>›</span></button>
+    <div class="ci-body" id="acc-file" style="display:none">No shared files yet.</div>
+  </div>
+  <div class="ci-sec">
+    <button type="button" class="ci-btn" data-acc="links"><span>Links</span><span>›</span></button>
+    <div class="ci-body" id="acc-links" style="display:none">${links.length?links.map(l=>`<div>${esc(l)}</div>`).join(''):'No shared links yet.'}</div>
+  </div>
+  <div class="ci-sec">
+    <button type="button" class="ci-btn" data-acc="pin"><span>Pinned messages</span><span>›</span></button>
+    <div class="ci-body" id="acc-pin" style="display:none">${pinned.length?pinned.map(p=>`<div>${esc(p)}</div>`).join(''):'No pinned messages yet.'}</div>
+  </div>
+  <button type="button" class="ci-del" id="ci-del">${c.isGroup?'Leave & delete group':'Delete chat'}</button>`;
+
+  $('#ci-back').onclick=()=>thread(i);
+  $$('[data-cth]').forEach(sw=>sw.onclick=()=>{
+    c.theme=sw.dataset.cth;
+    saveState();
+    $$('[data-cth]').forEach(x=>x.classList.toggle('on',x===sw));
+    toast('Chat theme updated');
+  });
+  $('#ci-nick').onclick=()=>{
+    const box=$('#ci-nick-box');
+    box.style.display=box.style.display==='none'?'block':'none';
+    if(box.style.display==='block')$('#ci-nick-in').focus();
+  };
+  $('#ci-nick-save').onclick=()=>{
+    const val=$('#ci-nick-in').value.trim();
+    if(c.isGroup){if(val)c.n=val;}else{c.nick=val;}
+    saveState();
+    chatInfo(i);
+    toast(c.isGroup?'Group name updated':(c.nick?'Nickname set to '+c.nick:'Nickname cleared'));
+  };
+  if(c.isGroup){
+    $$('[data-rmm]').forEach(btn=>btn.onclick=()=>{
+      const nm=c.members.splice(+btn.dataset.rmm,1)[0];
+      saveState();chatInfo(i);toast('Removed '+nm);
+    });
+    $('#ci-addm-btn').onclick=()=>{
+      const nm=$('#ci-addm-in').value.trim();
+      if(!nm)return;
+      if(c.members.includes(nm)){toast(nm+' is already in the group');return}
+      c.members.push(nm);
+      c.m.push(['t',`You added ${nm} to the group.`]);
+      saveState();chatInfo(i);toast('Added '+nm);
+    };
+  }
+  $$('[data-acc]').forEach(btn=>btn.onclick=()=>{
+    const el=$('#acc-'+btn.dataset.acc);
+    el.style.display=el.style.display==='none'?'block':'none';
+  });
+  $('#ci-del').onclick=()=>{
+    modal(`<h2 style="font-size:20px;margin:0 0 6px;color:var(--bad)">${c.isGroup?'Leave group?':'Delete chat?'}</h2>
+    <p class="sub">${c.isGroup?`Leave and remove <b>${esc(display)}</b> from your chats?`:`Delete your conversation with <b>${esc(display)}</b>? This cannot be undone.`}</p>
+    <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+      <button class="btn" id="cd-c">Cancel</button>
+      <button class="btn bad" id="cd-ok">${c.isGroup?'Leave':'Delete'}</button>
+    </div>`,'400px');
+    $('#cd-c').onclick=closeM;
+    $('#cd-ok').onclick=()=>{
+      CH.splice(i,1);
+      saveState();
+      closeM();
+      t.style.display='none';
+      $('#cl').style.display='block';
+      chl();
+      toast(c.isGroup?'Left group':'Chat deleted');
+    };
+  };
+}
+chl();
+$('#af').onclick=addf;
+
+// New group chat modal
+$('#ng').onclick=()=>{
+  modal(`<h2 style="font-size:20px;margin:0 0 6px">New group chat</h2>
+  <label for="ng-n">Group name</label><input id="ng-n" placeholder="e.g. Finals Review Squad">
+  <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+    <button class="btn" id="ng-c">Cancel</button>
+    <button class="btn p" id="ng-ok">Create group</button>
+  </div>`,'420px');
+  $('#ng-c').onclick=closeM;
+  $('#ng-ok').onclick=()=>{
+    const nm=$('#ng-n').value.trim();
+    if(!nm){toast('Enter a group name');return}
+    CH.unshift({n:nm,isGroup:true,av:'👥',members:['You'],u:0,m:[['t','Group created! Say hi 👋']]});
+    saveState();closeM();chl();toast('Created group "'+nm+'"');
+  };
+};
+
+// ---- Profile ----
+const profileState=state.profile;
+function syncProfileUI(){
+  $('#pf-name').textContent=profileState.name;
+  $('#pf-sub').textContent=`${profileState.program} · ${profileState.year} · ${profileState.school}`;
+  $('#sb-name').textContent=profileState.name;
+  $('#sb-school').textContent=profileState.school;
+  $('#f1').value=profileState.name;
+  $('#f2').value=profileState.studno;
+  $('#f3').value=profileState.email;
+  $('#f4').value=profileState.school;
+  $('#f5').value=profileState.program;
+  $('#f6').value=profileState.year;
+}
+syncProfileUI();
+$('#pf-edit').onclick=()=>{$('#f1').focus();$('#f1').select()};
+$('#pf-save').onclick=()=>{
+  profileState.name=$('#f1').value.trim()||profileState.name;
+  profileState.studno=$('#f2').value.trim();
+  profileState.email=$('#f3').value.trim()||profileState.email;
+  profileState.school=$('#f4').value.trim()||profileState.school;
+  profileState.program=$('#f5').value.trim()||profileState.program;
+  profileState.year=$('#f6').value;
+  saveState();
+  syncProfileUI();
+  toast('Profile updated!');
+};
+$('#pf-cancel').onclick=()=>{syncProfileUI();toast('Changes reverted')};
+$('#pf-cpw').onclick=()=>{
+  modal(`<h2 style="font-size:20px;margin:0 0 6px">Change password</h2>
+  <label for="cp-cur">Current password</label><input id="cp-cur" type="password">
+  <label for="cp-new">New password</label><input id="cp-new" type="password" placeholder="At least 8 characters">
+  <label for="cp-con">Confirm new password</label><input id="cp-con" type="password">
+  <small id="cp-err" style="color:var(--bad);display:block;margin-top:6px"></small>
+  <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+    <button class="btn" id="cp-x">Cancel</button>
+    <button class="btn p" id="cp-go">Update password</button>
+  </div>`,'420px');
+  $('#cp-x').onclick=closeM;
+  $('#cp-go').onclick=()=>{
+    const a=$('#cp-new').value,b=$('#cp-con').value;
+    if(a.length<8){$('#cp-err').textContent='Password must be at least 8 characters.';return}
+    if(a!==b){$('#cp-err').textContent='Passwords do not match.';return}
+    closeM();toast('Password updated successfully!');
+  };
+};
+
+// ---- Options ----
+const toggleMap=[
+  'reduceMotion','soundEffects','studyReminders','streakAlerts',
+  'taskDeadlines','groupInvites','showLeaderboards','publicProfile'
+];
+function syncOptionsUI(){
+  const opt=state.options;
+  const r=document.documentElement;
+  opt.theme==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=opt.theme;
+  $$('#th button').forEach(x=>x.classList.toggle('on',x.dataset.t===opt.theme));
+  $$('.tg').forEach((t,i)=>{
+    const key=toggleMap[i];
+    if(key) t.classList.toggle('on',!!opt[key]);
+  });
+  $('#o1').value=opt.focus;
+  $('#o2').value=opt.short;
+  $('#o3').value=opt.long;
+  $('#o4').value=opt.dailyGoal;
+  $('#o5').value=opt.weekStart;
+}
+syncOptionsUI();
+
+$$('.tg').forEach((t,i)=>t.onclick=()=>{
+  t.classList.toggle('on');
+  const key=toggleMap[i];
+  if(key){state.options[key]=t.classList.contains('on');saveState();}
+});
+$$('#th button').forEach(b=>b.onclick=()=>{
+  $$('#th button').forEach(x=>x.classList.toggle('on',x===b));
+  const r=document.documentElement;
+  b.dataset.t==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=b.dataset.t;
+  state.options.theme=b.dataset.t;
+  saveState();
+});
+
+// Wire Pomodoro durations & study prefs to Options inputs
+function applyPomoSetting(key,val){
+  const mins=Math.max(1,Math.min(120,parseInt(val,10)||pDurs[key]));
+  pDurs[key]=mins;
+  state.options[key]=mins;
+  saveState();
+  if(pMode===key){stop();s2=mins*60;$('#mini').textContent=ft()}
+  toast('Timer updated');
+}
+$('#o1').onchange=e=>applyPomoSetting('focus',e.target.value);
+$('#o2').onchange=e=>applyPomoSetting('short',e.target.value);
+$('#o3').onchange=e=>applyPomoSetting('long',e.target.value);
+$('#o4').onchange=e=>{state.options.dailyGoal=Math.max(1,Math.min(16,parseInt(e.target.value,10)||2));saveState();toast('Daily goal saved')};
+$('#o5').onchange=e=>{state.options.weekStart=e.target.value;saveState();toast('Week start saved')};
+
+// Export data (real JSON download)
+$('#opt-export').onclick=()=>{
+  const payload={version:1,exportedAt:new Date().toISOString(),state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='studify-data.json';
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+  toast('Exported studify-data.json');
+};
+
+// Delete account / reset confirmation modal
+$('#opt-delete').onclick=()=>{
+  modal(`<h2 style="font-size:20px;margin:0 0 6px;color:var(--bad)">Delete account & reset data?</h2>
+  <p class="sub">This will clear all saved data from your browser (localStorage), sign you out, and restore the default demo state.</p>
+  <div class="bar" style="justify-content:flex-end;margin:14px 0 0">
+    <button class="btn" id="da-c">Cancel</button>
+    <button class="btn bad" id="da-go">Delete & reset</button>
+  </div>`,'420px');
+  $('#da-c').onclick=closeM;
+  $('#da-go').onclick=()=>{
+    try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+    location.reload();
+  };
+};
+
+// Auto-login if remembered
+if(state.loggedIn&&state.remembered){
+  A.classList.add('off');
+  $('#app').classList.add('on');
+  route();
+}
+
+// Public front-end integration hook
+window.Studify={
+  STORAGE_KEY,
+  API_BASE,
+  getState:()=>state,
+  saveState,
+  resetState:()=>{try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(TOKEN_KEY);}catch(e){}location.reload();},
+  navigate:route,
+  toast
+};
+</script>
+</body>
+</html>

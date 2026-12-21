@@ -1,0 +1,110 @@
+{
+"defaultComps": [
+{ "n": "Quizzes", "w": 20, "m": "avg" },
+{ "n": "Exams", "w": 40, "m": "total" },
+{ "n": "Class Standing", "w": 20, "m": "avg" },
+{ "n": "Project", "w": 20, "m": "total" }
+],
+"courseColors": [
+"#4b3b9c",
+"#8d8ce0",
+"#2f6b2f",
+"#c46f23",
+"#9a8238",
+"#a40000",
+"#2b7a82",
+"#7a3b6b"
+],
+"taskColors": [
+"#e53935",
+"#fdd835",
+"#4dd0e1",
+"#66bb6a",
+"#ab47bc",
+"#1e88e5",
+"#fb8c00"
+],
+"chatThemes": [
+"#e53935",
+"#fdd835",
+"#4dd0e1",
+"#66bb6a",
+"#ab47bc",
+"#1e88e5",
+"#fb8c00",
+"#8d5555",
+"#9e9d5b",
+"#4f7c82",
+"#5c7c63",
+"#7a587e",
+"#4b6587",
+"#8c6d46"
+],
+"badges": [
+{
+"e": "🏅",
+"t": "First Milestone",
+"d": "Locked achievement",
+"u": 0,
+"r": "Reach 10 study hours in a week"
+},
+{
+"e": "⚡",
+"t": "Speed Learner",
+"d": "Locked achievement",
+"u": 0,
+"r": "Complete any quiz with ≥80% score"
+},
+{
+"e": "📚",
+"t": "Bookworm",
+"d": "Locked achievement",
+"u": 0,
+"r": "Upload lecture notes to your Bag"
+},
+{
+"e": "🔥",
+"t": "On a Roll",
+"d": "Locked achievement",
+"u": 0,
+"r": "Study at least 15 min for 7 consecutive days"
+},
+{
+"e": "?",
+"t": "Night Owl",
+"d": "Locked achievement",
+"u": 0,
+"r": "Complete a focus session after 10:00 PM"
+}
+],
+"sampleQuiz": [
+{
+"q": "What is the order of y″ + 3y′ + 2y = 0?",
+"o": ["1", "2", "3", "4"],
+"a": 1
+},
+{
+"q": "The solution of dy/dx = ky is…",
+"o": ["y = kx", "y = Ce^(kx)", "y = k/x", "y = ln(kx)"],
+"a": 1
+},
+{
+"q": "Integrating factor for y′ + P(x)y = Q(x)?",
+"o": ["e^(∫P dx)", "∫Q dx", "P(x)Q(x)", "1/P(x)"],
+"a": 0
+}
+],
+"sampleFlashcards": [
+["Order of an ODE", "Highest derivative present"],
+["Homogeneous equation", "Right-hand side is zero"],
+["Integrating factor", "e^(∫P(x)dx) for y′ + P(x)y = Q(x)"],
+["Separable equation", "Write as f(y)dy = g(x)dx"]
+],
+"suggestedFriends": [
+"Ashly Sd",
+"clauie lagumbay",
+"Rain Jerez",
+"Michael Apale",
+"kin abella"
+]
+}

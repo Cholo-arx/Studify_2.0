@@ -1,0 +1,21 @@
+# Core backend & testing
+
+flask
+
+flask-cors
+
+pytest
+
+
+
+# Optional: Materials upload, extraction & OCR pipeline
+
+boto3
+
+pymupdf
+
+python-pptx
+
+pillow
+
+pytesseract
