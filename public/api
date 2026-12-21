@@ -13,7 +13,7 @@ export const API_BASE =
   (location.protocol === 'http:' || location.protocol === 'https:') &&
   location.port === '3000'
     ? `${location.origin}/api`
-    : 'http://localhost:3000/api';
+    : 'https://studify-backend.onrender.com/api';
 
 /** Read the saved session token from localStorage. */
 export function getToken() {

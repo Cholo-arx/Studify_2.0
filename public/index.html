@@ -672,7 +672,7 @@ let state=loadState();
 // ---- Python Backend API Integration (with automatic localStorage fallback) ----
 const API_BASE=(location.protocol==='http:'||location.protocol==='https:')&&location.port==='3000'
   ?`${location.origin}/api`
-  :'http://localhost:3000/api';
+  :'https://studify-backend.onrender.com/api';
 const TOKEN_KEY='studify_token_v1';
 let authToken=null;
 try{authToken=localStorage.getItem(TOKEN_KEY);}catch(e){}
