@@ -1,0 +1,15 @@
+- name: Set up Python 3.11
+    uses: actions/setup-python@v5
+    with:
+      python-version: "3.11"
+
+  - name: Install core dependencies
+    run: |
+      python -m pip install --upgrade pip
+      pip install flask flask-cors "pydantic>=2.0" gunicorn pytest
+
+  - name: Run pytest suite
+    run: pytest -v
+
+  - name: Syntax-check backend & entry point
+    run: python -m compileall -q app.py backend scripts tests
